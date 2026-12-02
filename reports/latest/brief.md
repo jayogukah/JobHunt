@@ -1,6 +1,6 @@
-# JobHunt brief, 2026-11-30
+# JobHunt brief, 2026-12-02
 
-> **PARTIAL RUN.** time_budget_exceeded after 30/40 LLM scores (elapsed 1314s > budget 1200s).
+> **PARTIAL RUN.** time_budget_exceeded after 31/40 LLM scores (elapsed 1282s > budget 1200s).
 > The pipeline did not fully complete, so the picks below are based on
 > whatever scoring finished. Heuristic-only jobs are marked.
 
@@ -8,11 +8,11 @@
 ## Run summary
 
 - Sources run: **9**
-- Jobs fetched: **1893** (667 fresh, 1226 previously seen)
-- Passed heuristic prefilter: **275** of 667
-- Deep-scored with Gemini: **27**
-- Selected for tailoring: **7**
-- Wall time: **1314.1s**
+- Jobs fetched: **1894** (973 fresh, 921 previously seen)
+- Passed heuristic prefilter: **499** of 973
+- Deep-scored with Gemini: **29**
+- Selected for tailoring: **6**
+- Wall time: **1281.8s**
 
 Thresholds: heuristic >= 0.4, apply-ready >= 0.7.
 
@@ -21,250 +21,214 @@ Thresholds: heuristic >= 0.4, apply-ready >= 0.7.
 
 | # | Company | Role | Location | Remote | Fit | Sponsorship | Apply |
 |---|---------|------|----------|--------|-----|-------------|-------|
-| 1 | TMHCC | Senior Developer - Intelligent Automation Team | UK | ? | 0.90 | unclear | [link](https://www.adzuna.co.uk/jobs/details/5978570186?utm_medium=api&utm_source=3a0e1b6c) |
-| 2 | Projekt 3T GmbH | Senior Conversational AI Engineer (gn) - Voice & Chat Agents | Deutschland, Berlin, Wedding | yes | 0.90 | no | [link](https://www.adzuna.de/details/5982899689?utm_medium=api&utm_source=3a0e1b6c) |
-| 3 | A&O Shearman | Power Platform Engineer | UK, Northern Ireland, Belfast, Dundonald | ? | 0.88 | unclear | [link](https://www.adzuna.co.uk/jobs/details/5983344806?utm_medium=api&utm_source=3a0e1b6c) |
-| 4 | Projekt 3T GmbH | Senior Conversational AI Engineer (gn) - Voice & Chat Agents | Deutschland, Berlin, Wedding | yes | 0.88 | unclear | [link](https://www.adzuna.de/details/5982810884?utm_medium=api&utm_source=3a0e1b6c) |
-| 5 | JPMorganChase | Applied AI Engineer - Agentic Systems - Senior Associate | UK, London | ? | 0.85 | unclear | [link](https://www.adzuna.co.uk/jobs/land/ad/5587670697?se=_hswTuvs8RGCVKvD_uTuqg&utm_medium=api&utm_source=3a0e1b6c&v=82355ACBFB2E99B4687BDDE0D91B3630431C6463) |
-| 6 | Baker Tilly | Senior Intelligent Automation Developer | UK | ? | 0.85 | unclear | [link](https://www.adzuna.co.uk/jobs/details/5979792062?utm_medium=api&utm_source=3a0e1b6c) |
-| 7 | A&O Shearman | Power Platform Engineer | UK, Northern Ireland, Belfast | ? | 0.85 | unclear | [link](https://www.adzuna.co.uk/jobs/details/5983344814?utm_medium=api&utm_source=3a0e1b6c) |
+| 1 | Bjak | Applied AI Engineer | Netherlands | yes | 0.90 | yes | [link](https://www.arbeitnow.nl/jobs/companies/bjak/applied-ai-engineer-netherlands-459917) |
+| 2 | A&O Shearman | Power Platform Engineer | UK, Northern Ireland, County Antrim, Newtownabbey | ? | 0.85 | unclear | [link](https://www.adzuna.co.uk/jobs/land/ad/5984489175?se=lHbF2O3t8RGCVKvD_uTuqg&utm_medium=api&utm_source=3a0e1b6c&v=FB5BE6169681BE3CFC83205542F8D0A9D4F0A665) |
+| 3 | Ocho | Power Platform Consultant | UK, Northern Ireland, Belfast | ? | 0.85 | no | [link](https://www.adzuna.co.uk/jobs/land/ad/5956030508?se=lHbF2O3t8RGCVKvD_uTuqg&utm_medium=api&utm_source=3a0e1b6c&v=3826A6F314106FCEBDD0DAD8F502C84467F29E88) |
+| 4 | VANRATH | AI Engineer | UK, Northern Ireland, Belfast | ? | 0.80 | unclear | [link](https://www.adzuna.co.uk/jobs/land/ad/5952083573?se=xIJP2-3t8RGtEdVuvcHfTA&utm_medium=api&utm_source=3a0e1b6c&v=12DFC9785F7E94594FBAE241372A8A949543FC12) |
+| 5 | Fusemachines | Senior AI Agent Engineer | Canada | ? | 0.80 | unclear | [link](https://www.adzuna.ca/details/5984736947?utm_medium=api&utm_source=3a0e1b6c) |
+| 6 | Accenture | Physical AI Automation Engineer / Senior Engineer | US, Arizona, Maricopa County, Scottsdale | ? | 0.75 | unclear | [link](https://www.adzuna.com/land/ad/5880860971?se=Sv_T-e3t8RGmp-RlV4Co-g&utm_medium=api&utm_source=3a0e1b6c&v=F28D8E0A3810BD5101448325C27658EE9046CAB4) |
 
 
 
 ## Per-job detail
 
 
-### 1. Senior Developer - Intelligent Automation Team, TMHCC
+### 1. Applied AI Engineer, Bjak
 
-- **Location:** UK
-- **Posted:** 5 days ago
-- **Source:** adzuna
+- **Location:** Netherlands (remote)
+- **Posted:** today
+- **Source:** arbeitnow
 - **Fit score:** 0.90
-- **Sponsorship signal:** unclear
-- **Apply:** [https://www.adzuna.co.uk/jobs/details/5978570186?utm_medium=api&utm_source=3a0e1b6c](https://www.adzuna.co.uk/jobs/details/5978570186?utm_medium=api&utm_source=3a0e1b6c)
+- **Sponsorship signal:** yes
+- **Apply:** [https://www.arbeitnow.nl/jobs/companies/bjak/applied-ai-engineer-netherlands-459917](https://www.arbeitnow.nl/jobs/companies/bjak/applied-ai-engineer-netherlands-459917)
 - **Tailored CV:** _not generated_
 
 
-**Why apply.** Your senior-level experience in intelligent automation, especially with UiPath, Power Automate, and AI-driven workflows, directly matches the job's focus. You have a strong track record of owning projects end-to-end and delivering significant operational efficiency, which aligns with the role's core responsibilities.
+**Why apply.** Your background in AI-driven financial automation, especially with LLMs like Gemini API for KYC/AML and loan underwriting, directly aligns with building AI-native systems for BJAK's Neobank app. The company's global team and remote work option also fit your relocation and remote role preferences.
 
 **Strengths matched.**
-- 6+ years leading end-to-end automation projects, including a 4-country finance integration
-- UiPath and Power Automate expertise, both certified
-- Production LLM workflows using Gemini API and Google AI Studio
-- Strong API integration skills (Bloomberg FXGO, Microsoft Graph API, REST API)
-- Demonstrated operational efficiency gains (95% value realization, 60% onboarding time cut)
+- 6+ years building AI and RPA for finance and banking operations
+- Experience with Gemini API, Google AI Studio, and OpenAI API for production LLM workflows
+- Direct experience with KYC/AML, loan underwriting, and treasury integration
+- Strong Python coding ability
+- History of delivering production-grade, scalable automation systems
 
 
 **Gaps to address.**
-- Job mentions 'designing reusable frameworks', which is implied by your experience but not explicitly detailed
-- Job mentions 'mentoring teammates', which is not explicitly in your profile but implied by leadership roles
+- Specific RPA platforms (UiPath, Power Automate) are not explicitly mentioned in the job description
+- TypeScript or JavaScript experience is not listed in the candidate's profile
 
-
-**Red flags.**
-- Job is UK-based with no remote option, requiring relocation
-- No mention of visa sponsorship or global hiring, which is critical for your situation
 
 
 
 ---
 
-### 2. Senior Conversational AI Engineer (gn) - Voice & Chat Agents, Projekt 3T GmbH
+### 2. Power Platform Engineer, A&O Shearman
 
-- **Location:** Deutschland, Berlin, Wedding (remote)
+- **Location:** UK, Northern Ireland, County Antrim, Newtownabbey
 - **Posted:** today
 - **Source:** adzuna
-- **Fit score:** 0.90
-- **Sponsorship signal:** no
-- **Apply:** [https://www.adzuna.de/details/5982899689?utm_medium=api&utm_source=3a0e1b6c](https://www.adzuna.de/details/5982899689?utm_medium=api&utm_source=3a0e1b6c)
-- **Tailored CV:** _not generated_
-
-
-**Why apply.** Your 6+ years in finance automation, including LLM workflows with Gemini API for KYC/AML, directly aligns with building AI agents for a financial services client. Your Chatbot Development and Azure AI Services experience makes you a strong technical match for a Senior Conversational AI Engineer role.
-
-**Strengths matched.**
-- 6+ years building AI-driven process automation for finance
-- Production LLM workflows using Gemini API and Google AI Studio
-- Chatbot Development experience
-- KYC/AML and loan underwriting automation
-- Seniority matches job title
-
-
-**Gaps to address.**
-- Specific experience with voice agents not detailed
-- Job does not mention UiPath or Power Automate
-
-
-**Red flags.**
-- Job is 100% remote within Germany only
-- Candidate needs visa sponsorship and relocation from Nigeria
-
-
-
----
-
-### 3. Power Platform Engineer, A&O Shearman
-
-- **Location:** UK, Northern Ireland, Belfast, Dundonald
-- **Posted:** today
-- **Source:** adzuna
-- **Fit score:** 0.88
+- **Fit score:** 0.85
 - **Sponsorship signal:** unclear
-- **Apply:** [https://www.adzuna.co.uk/jobs/details/5983344806?utm_medium=api&utm_source=3a0e1b6c](https://www.adzuna.co.uk/jobs/details/5983344806?utm_medium=api&utm_source=3a0e1b6c)
+- **Apply:** [https://www.adzuna.co.uk/jobs/land/ad/5984489175?se=lHbF2O3t8RGCVKvD_uTuqg&utm_medium=api&utm_source=3a0e1b6c&v=FB5BE6169681BE3CFC83205542F8D0A9D4F0A665](https://www.adzuna.co.uk/jobs/land/ad/5984489175?se=lHbF2O3t8RGCVKvD_uTuqg&utm_medium=api&utm_source=3a0e1b6c&v=FB5BE6169681BE3CFC83205542F8D0A9D4F0A665)
 - **Tailored CV:** _not generated_
 
 
-**Why apply.** This role aligns well with Praise's senior Power Platform and automation experience, including certified Power Automate skills and AI-driven workflow development. Their background in finance operations automation is a strong asset for a firm like A&O Shearman.
+**Why apply.** Your Power Platform and Power Automate certifications, along with extensive experience building production-grade automation, align very well with this role. Your background in AI-driven workflows and ensuring system reliability directly matches the team's focus on intelligent automation and sustainable services. Your senior project leadership is also a strong asset.
 
 **Strengths matched.**
-- Certified Power Automate and Power Platform expertise
-- Senior leadership in AI-driven automation projects
-- Experience with intelligent automation and agents (Gemini API, Azure AI Services)
-- Finance operations automation background
+- Power Automate and Power Platform certifications and extensive experience
+- Senior-level experience leading end-to-end automation projects
+- Experience with AI-driven automation (Gemini API, Azure AI Services)
+- Focus on production-grade reliability (error handling, UAT, audit trails)
 
 
 **Gaps to address.**
-- Explicit experience with Dynamics 365
-- Specific focus on "Reliability Engineering" aspects
-- UI/UX design skills
+- No explicit mention of Dynamics 365 experience
+- Limited UI/UX design experience mentioned
+- Job title 'Reliability Engineer' might imply deeper infrastructure focus than current 'Developer' role
 
 
 **Red flags.**
 - No mention of visa sponsorship or relocation support
-- Role is not remote, requiring relocation to Belfast, UK
+- Job is not remote, requiring relocation to Northern Ireland
 
 
 
 ---
 
-### 4. Senior Conversational AI Engineer (gn) - Voice & Chat Agents, Projekt 3T GmbH
-
-- **Location:** Deutschland, Berlin, Wedding (remote)
-- **Posted:** today
-- **Source:** adzuna
-- **Fit score:** 0.88
-- **Sponsorship signal:** unclear
-- **Apply:** [https://www.adzuna.de/details/5982810884?utm_medium=api&utm_source=3a0e1b6c](https://www.adzuna.de/details/5982810884?utm_medium=api&utm_source=3a0e1b6c)
-- **Tailored CV:** _not generated_
-
-
-**Why apply.** Your background in LLM workflows, AI-driven automation, and finance aligns well with this Senior Conversational AI Engineer role for a major financial services company. The job's focus on building AI agents for customer conversations directly matches your experience with Gemini API and Google AI Studio. You have strong domain knowledge in finance, which is a significant advantage for this position.
-
-**Strengths matched.**
-- Seniority matches job title (Senior Conversational AI Engineer).
-- Built production LLM workflows using Gemini API and Google AI Studio.
-- Extensive experience in finance and banking operations automation.
-- Developed AI-assisted loan underwriting and KYC/AML automation.
-- Proficient in Python, Azure AI Services, and OpenAI API, relevant for AI agent development.
-
-
-**Gaps to address.**
-- No explicit experience with voice-specific conversational AI platforms.
-- Job description does not specify global remote work eligibility.
-
-
-**Red flags.**
-- Job description does not mention visa sponsorship or relocation support.
-- Remote work is offered, but it is unclear if it applies to candidates outside Germany.
-
-
-
----
-
-### 5. Applied AI Engineer - Agentic Systems - Senior Associate, JPMorganChase
-
-- **Location:** UK, London
-- **Posted:** 10 month(s) ago
-- **Source:** adzuna
-- **Fit score:** 0.85
-- **Sponsorship signal:** unclear
-- **Apply:** [https://www.adzuna.co.uk/jobs/land/ad/5587670697?se=_hswTuvs8RGCVKvD_uTuqg&utm_medium=api&utm_source=3a0e1b6c&v=82355ACBFB2E99B4687BDDE0D91B3630431C6463](https://www.adzuna.co.uk/jobs/land/ad/5587670697?se=_hswTuvs8RGCVKvD_uTuqg&utm_medium=api&utm_source=3a0e1b6c&v=82355ACBFB2E99B4687BDDE0D91B3630431C6463)
-- **Tailored CV:** _not generated_
-
-
-**Why apply.** Your experience building production LLM workflows using Gemini API for finance operations directly matches the role's focus on AI-driven business operations and agentic solutions. You have led large-scale automation projects, like the 4-country treasury integration, which shows your ability to deliver complex systems. This role offers a strong opportunity to apply your AI and finance domain expertise.
-
-**Strengths matched.**
-- 6+ years building RPA and AI-driven process automation for finance operations
-- Production LLM workflows using Gemini API and Google AI Studio for KYC/AML and loan underwriting
-- Led end-to-end delivery of a 4-country treasury integration, achieving 95% value realization
-- Owned full SDLC delivery of an AI-assisted loan underwriting automation processing 1,000+ records
-- Python, Azure AI Services, OpenAI API, RAG, and Chatbot Development experience
-
-
-**Gaps to address.**
-- Specific experience with 'multi-agent systems' is not detailed
-
-
-**Red flags.**
-- Job description does not mention visa sponsorship or relocation support
-- Role is on-site in London, not remote
-
-
-
----
-
-### 6. Senior Intelligent Automation Developer, Baker Tilly
-
-- **Location:** UK
-- **Posted:** 4 days ago
-- **Source:** adzuna
-- **Fit score:** 0.85
-- **Sponsorship signal:** unclear
-- **Apply:** [https://www.adzuna.co.uk/jobs/details/5979792062?utm_medium=api&utm_source=3a0e1b6c](https://www.adzuna.co.uk/jobs/details/5979792062?utm_medium=api&utm_source=3a0e1b6c)
-- **Tailored CV:** _not generated_
-
-
-**Why apply.** Your UiPath and Power Automate certifications, combined with extensive finance automation experience, are a direct match for this Senior Intelligent Automation Developer role. The UK location aligns with your relocation goals, offering a clear path for career progression in a new region.
-
-**Strengths matched.**
-- UiPath Advanced Certified Developer
-- Power Automate Certified Developer
-- 6+ years in finance and banking automation
-- Experience with SDLC, unit testing, and integration testing
-
-
-**Gaps to address.**
-- Job description does not mention AI/LLM, a key area of candidate's recent work
-- Job description does not mention Python, Bloomberg, or SWIFT
-
-
-**Red flags.**
-- Job description does not mention visa sponsorship or relocation support
-
-
-
----
-
-### 7. Power Platform Engineer, A&O Shearman
+### 3. Power Platform Consultant, Ocho
 
 - **Location:** UK, Northern Ireland, Belfast
-- **Posted:** today
+- **Posted:** 25 days ago
 - **Source:** adzuna
 - **Fit score:** 0.85
-- **Sponsorship signal:** unclear
-- **Apply:** [https://www.adzuna.co.uk/jobs/details/5983344814?utm_medium=api&utm_source=3a0e1b6c](https://www.adzuna.co.uk/jobs/details/5983344814?utm_medium=api&utm_source=3a0e1b6c)
+- **Sponsorship signal:** no
+- **Apply:** [https://www.adzuna.co.uk/jobs/land/ad/5956030508?se=lHbF2O3t8RGCVKvD_uTuqg&utm_medium=api&utm_source=3a0e1b6c&v=3826A6F314106FCEBDD0DAD8F502C84467F29E88](https://www.adzuna.co.uk/jobs/land/ad/5956030508?se=lHbF2O3t8RGCVKvD_uTuqg&utm_medium=api&utm_source=3a0e1b6c&v=3826A6F314106FCEBDD0DAD8F502C84467F29E88)
 - **Tailored CV:** _not generated_
 
 
-**Why apply.** Your extensive experience with Power Automate and Power Platform, including certifications, aligns well with this role. You also bring strong intelligent automation and AI skills, which are key for the team's focus on secure, sustainable services. Your background in SDLC and production system reliability is a good match for the "Reliability Engineer" aspect.
+**Why apply.** Your Power Automate certification and extensive experience with AI-driven automation using Gemini API and Azure AI Services align well with this Power Platform Consultant role. Your background at KPMG also fits the professional services firm context.
 
 **Strengths matched.**
-- Power Automate (Certified) and Power Platform expertise
-- 6+ years in RPA and AI-driven automation
-- Experience with Google AI Studio and Gemini API for LLM workflows
-- SDLC, UAT, and production system reliability experience
-- Finance and banking operations automation background
+- Power Automate (Certified) and Power Platform skills
+- Gemini API and Azure AI Services for intelligent automation
+- KPMG experience in professional services
+- Seniority aligns with client engagement roles
 
 
 **Gaps to address.**
-- Job mentions Dynamics 365, which is not in the candidate's profile
-- Job mentions UI/UX Design, which is not in the candidate's profile
-- The role title "Reliability Engineer" might imply a deeper SRE focus than the candidate's developer background
+- Job description does not explicitly list UiPath or Python
+- No mention of specific finance domain tools like Bloomberg
 
 
 **Red flags.**
-- Job does not mention visa sponsorship or relocation support
-- Role is on-site in Belfast, UK, requiring relocation from Nigeria
+- "UK work authorisation required" is a hard requirement
+- Role is hybrid in Belfast, not remote
+
+
+
+---
+
+### 4. AI Engineer, VANRATH
+
+- **Location:** UK, Northern Ireland, Belfast
+- **Posted:** 28 days ago
+- **Source:** adzuna
+- **Fit score:** 0.80
+- **Sponsorship signal:** unclear
+- **Apply:** [https://www.adzuna.co.uk/jobs/land/ad/5952083573?se=xIJP2-3t8RGtEdVuvcHfTA&utm_medium=api&utm_source=3a0e1b6c&v=12DFC9785F7E94594FBAE241372A8A949543FC12](https://www.adzuna.co.uk/jobs/land/ad/5952083573?se=xIJP2-3t8RGtEdVuvcHfTA&utm_medium=api&utm_source=3a0e1b6c&v=12DFC9785F7E94594FBAE241372A8A949543FC12)
+- **Tailored CV:** _not generated_
+
+
+**Why apply.** Your 6+ years in AI-driven automation, including production LLM workflows with Gemini API, directly aligns with designing intelligent applications. You can contribute to shaping AI solutions for business challenges. Your finance operations experience is a strong asset.
+
+**Strengths matched.**
+- 6+ years of AI and automation experience
+- Production LLM workflows using Gemini API and Google AI Studio
+- Finance operations automation, including KYC/AML and treasury integration
+- UiPath (Advanced Certified) and Power Automate (Certified) skills
+- Python, Azure AI Services, and OpenAI API experience
+
+
+**Gaps to address.**
+- Job description does not list specific AI tools, making direct toolchain match difficult
+- Candidate's primary title has been "Automation Developer," not "AI Engineer"
+
+
+**Red flags.**
+- No mention of visa sponsorship or relocation support
+- Hybrid role in Belfast requires relocation from Nigeria
+
+
+
+---
+
+### 5. Senior AI Agent Engineer, Fusemachines
+
+- **Location:** Canada
+- **Posted:** today
+- **Source:** adzuna
+- **Fit score:** 0.80
+- **Sponsorship signal:** unclear
+- **Apply:** [https://www.adzuna.ca/details/5984736947?utm_medium=api&utm_source=3a0e1b6c](https://www.adzuna.ca/details/5984736947?utm_medium=api&utm_source=3a0e1b6c)
+- **Tailored CV:** _not generated_
+
+
+**Why apply.** Your experience building production LLM workflows with Gemini API and Google AI Studio directly aligns with an AI Agent Engineer role. You have a strong background in AI-driven automation, which is a core requirement. Your senior-level experience also matches the job's seniority.
+
+**Strengths matched.**
+- Production LLM workflows using Gemini API and Google AI Studio
+- AI-assisted loan underwriting automation
+- Python, REST API Integration, Azure AI Services
+- Seniority matches job title
+
+
+**Gaps to address.**
+- Job description is very brief, lacking specific technical requirements
+- Candidate's strong RPA background (UiPath, Power Automate) may not be primary focus
+
+
+**Red flags.**
+- Job is listed as 'Remote: None', implying on-site in Canada
+- No mention of visa sponsorship or relocation assistance
+- Very sparse job description
+
+
+
+---
+
+### 6. Physical AI Automation Engineer / Senior Engineer, Accenture
+
+- **Location:** US, Arizona, Maricopa County, Scottsdale
+- **Posted:** 2 month(s) ago
+- **Source:** adzuna
+- **Fit score:** 0.75
+- **Sponsorship signal:** unclear
+- **Apply:** [https://www.adzuna.com/land/ad/5880860971?se=Sv_T-e3t8RGmp-RlV4Co-g&utm_medium=api&utm_source=3a0e1b6c&v=F28D8E0A3810BD5101448325C27658EE9046CAB4](https://www.adzuna.com/land/ad/5880860971?se=Sv_T-e3t8RGmp-RlV4Co-g&utm_medium=api&utm_source=3a0e1b6c&v=F28D8E0A3810BD5101448325C27658EE9046CAB4)
+- **Tailored CV:** _not generated_
+
+
+**Why apply.** Praise's senior-level experience in RPA and AI-driven automation, including UiPath, Power Automate, Python, and LLM workflows, aligns well with Accenture's focus on AI and digital transformation. The role's 'Senior Engineer' title matches their current seniority and expertise in finance operations automation.
+
+**Strengths matched.**
+- Seniority matches 'Senior Engineer' role
+- UiPath (Advanced Certified) and Power Automate (Certified) experience
+- Production LLM workflows using Gemini API and Google AI Studio
+- Python for automation and data processing
+- Finance and banking operations automation experience
+- Full SDLC, Agile, and UAT experience
+
+
+**Gaps to address.**
+- The 'Physical AI' aspect of the role is not explicitly covered by candidate's experience (e.g., robotics, IoT hardware integration)
+- Job description does not explicitly mention candidate's specific finance tools (Bloomberg FXGO, SWIFT)
+
+
+**Red flags.**
+- No mention of visa sponsorship or relocation assistance
+- Job is not remote, requiring relocation to Scottsdale, AZ
+- Candidate is based in Nigeria and requires sponsorship
 
 
 
@@ -275,25 +239,25 @@ Thresholds: heuristic >= 0.4, apply-ready >= 0.7.
 
 
 
-- **Bayerischer Rundfunk**, Broadcast & Automation Engineer / Specialist (w/m/d) - Medien, KI und Remote-Workflows (0.68):  [link](https://www.adzuna.de/land/ad/5970800466?se=gh9UV-vs8RG0udurTGNW-A&utm_medium=api&utm_source=3a0e1b6c&v=55EBB5752233B118D34003C2744111B97DFC8AED)
+- **Ocho**, Senior AI Engineer (0.65):  [link](https://www.adzuna.co.uk/jobs/land/ad/5969401025?se=xIJP2-3t8RGtEdVuvcHfTA&utm_medium=api&utm_source=3a0e1b6c&v=B878E393B8592D1481B95666BD7BDA00F7FD90D1)
 
-- **Northbound**, Senior / Principal AI Engineer, Agentic AI (0.65):  [link](https://www.arbeitnow.com/jobs/companies/northbound/senior-principal-ai-engineer-agentic-ai-berlin-376182)
+- **Accenture**, Physical AI Automation Engineer / Senior Engineer (0.65): The job description does not mention visa sponsorship or relocation, which you require for a non-remote US role. The "Physical AI" aspect is also unclear and might not match your software automation background. [link](https://www.adzuna.com/land/ad/5880864164?se=Sv_T-e3t8RGmp-RlV4Co-g&utm_medium=api&utm_source=3a0e1b6c&v=922272D9B65594E95CEB6D52901C9F5A0C743435)
 
-- **US101 Guidehouse Inc.**, Senior Financial Transformation Consultant - Intelligent Automation (UiPath RPA) (0.65):  [link](https://www.adzuna.co.uk/jobs/details/5978581873?utm_medium=api&utm_source=3a0e1b6c)
+- **Accenture**, Physical AI Automation Engineer / Senior Engineer (0.62): no deep score [link](https://www.adzuna.com/land/ad/5880875638?se=Sv_T-e3t8RGmp-RlV4Co-g&utm_medium=api&utm_source=3a0e1b6c&v=662DC93157EBB9B600307389543B7EFFCD3B07E1)
 
-- **A&O Shearman**, Power Platform Engineer (0.65):  [link](https://www.adzuna.co.uk/jobs/details/5983344813?utm_medium=api&utm_source=3a0e1b6c)
+- **Accenture**, Physical AI Automation Engineer / Senior Engineer (0.62): no deep score [link](https://www.adzuna.com/land/ad/5880861960?se=Sv_T-e3t8RGmp-RlV4Co-g&utm_medium=api&utm_source=3a0e1b6c&v=D0C66BE3E956D5ABDA56DC4BBCC613EF5484869C)
 
-- **Capital One**, Staff AI Engineer (Remote Eligible) (0.65):  [link](https://www.adzuna.com/land/ad/5983393417?se=UqZSeuvs8RGtEdVuvcHfTA&utm_medium=api&utm_source=3a0e1b6c&v=1E8194F3B34F003C611F2BFBB988D57A9AFA5269)
+- **Accenture**, Physical AI Automation Engineer / Senior Engineer (0.62): no deep score [link](https://www.adzuna.com/land/ad/5880877149?se=Sv_T-e3t8RGmp-RlV4Co-g&utm_medium=api&utm_source=3a0e1b6c&v=D3E4B91125C3A8AF60E72C42D38B7357FE27DDD1)
 
-- **Bank of Montreal**, Senior Manager, Intelligent Process Automation and Reengineering (0.56): no deep score [link](https://www.adzuna.co.uk/jobs/details/5978574271?utm_medium=api&utm_source=3a0e1b6c)
+- **Accenture**, Physical AI Automation Engineer / Senior Engineer (0.62): no deep score [link](https://www.adzuna.com/land/ad/5880877144?se=Sv_T-e3t8RGmp-RlV4Co-g&utm_medium=api&utm_source=3a0e1b6c&v=3AA9E1FBE1FD737060BE89F173B2A64A7EE04BA4)
 
-- **Applied Materials**, Sr. Data Scientist (0.56): no deep score [link](https://www.adzuna.co.uk/jobs/details/5978561006?utm_medium=api&utm_source=3a0e1b6c)
+- **Accenture**, Physical AI Automation Engineer / Senior Engineer (0.62): no deep score [link](https://www.adzuna.com/land/ad/5883488571?se=Sv_T-e3t8RGmp-RlV4Co-g&utm_medium=api&utm_source=3a0e1b6c&v=89EE9691E67B75348799C1E94D661693A04AEBF9)
 
-- **Spectrum IT Recruitment**, Senior Software Developer (0.56): no deep score [link](https://www.adzuna.co.uk/jobs/land/ad/5959471958?se=nOfjTuvs8RGcKPwAAL_ZKg&utm_medium=api&utm_source=3a0e1b6c&v=00516D85AF8AC807620BEDF9A2E606750EF683AE)
+- **Accenture**, Physical AI Automation Engineer / Senior Engineer (0.62): no deep score [link](https://www.adzuna.com/land/ad/5883488527?se=Sv_T-e3t8RGmp-RlV4Co-g&utm_medium=api&utm_source=3a0e1b6c&v=8B2FF2DAE60F348EA20AB5840D5A47CB56F32379)
 
-- **Deerfoot Recruitment Solutions Limited**, Senior AI Engineer - Consulting (0.56): no deep score [link](https://www.adzuna.co.uk/jobs/land/ad/5974169997?se=nmOwT-vs8RGc2a3of4UxHQ&utm_medium=api&utm_source=3a0e1b6c&v=272AEFEDE0E90086BD5C3639E1F88B369D00CFEC)
+- **Accenture**, Physical AI Automation Engineer / Senior Engineer (0.62): no deep score [link](https://www.adzuna.com/land/ad/5883488569?se=Sv_T-e3t8RGmp-RlV4Co-g&utm_medium=api&utm_source=3a0e1b6c&v=53D2E3DAE509BCACD1DC09BADDDB0F9ECE7F2864)
 
-- **Klaviyo**, Senior Lead AI Engineer - G&A Systems (0.56): no deep score [link](https://www.adzuna.co.uk/jobs/details/5978572921?utm_medium=api&utm_source=3a0e1b6c)
+- **Accenture**, Physical AI Automation Engineer / Senior Engineer (0.62): no deep score [link](https://www.adzuna.com/land/ad/5883488412?se=Sv_T-e3t8RGmp-RlV4Co-g&utm_medium=api&utm_source=3a0e1b6c&v=4C69CC625533516CBA7FBA154219D4BB19D9D7DD)
 
 
 
@@ -301,18 +265,18 @@ Thresholds: heuristic >= 0.4, apply-ready >= 0.7.
 
 | Source | Status | Count | Duration | Error |
 |--------|--------|-------|----------|-------|
-| greenhouse | FAIL | 0 | 4.42s | GET https://boards-api.greenhouse.io/v1/boards/deel/jobs failed after 3 attempts: Client error '404 Not Found' for url 'https://boards-api.greenhouse.io/v1/boards/deel/jobs?content=true'
+| greenhouse | FAIL | 0 | 4.28s | GET https://boards-api.greenhouse.io/v1/boards/deel/jobs failed after 3 attempts: Client error '404 Not Found' for url 'https://boards-api.greenhouse.io/v1/boards/deel/jobs?content=true'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404 |
-| lever | FAIL | 0 | 18.95s | GET https://api.lever.co/v0/postings/figma failed after 3 attempts: Client error '404 Not Found' for url 'https://api.lever.co/v0/postings/figma?mode=json'
+| lever | FAIL | 0 | 4.6s | GET https://api.lever.co/v0/postings/figma failed after 3 attempts: Client error '404 Not Found' for url 'https://api.lever.co/v0/postings/figma?mode=json'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404 |
-| ashby | FAIL | 0 | 4.21s | GET https://api.ashbyhq.com/posting-api/job-board/arc failed after 3 attempts: Client error '404 Not Found' for url 'https://api.ashbyhq.com/posting-api/job-board/arc?includeCompensation=true'
+| ashby | FAIL | 0 | 4.26s | GET https://api.ashbyhq.com/posting-api/job-board/arc failed after 3 attempts: Client error '404 Not Found' for url 'https://api.ashbyhq.com/posting-api/job-board/arc?includeCompensation=true'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404 |
-| workable | ok | 0 | 0.12s |  |
-| personio | ok | 0 | 0.22s |  |
-| remotive | ok | 15 | 0.73s |  |
-| arbeitnow | ok | 300 | 0.28s |  |
-| adzuna | ok | 1527 | 76.07s |  |
-| hn_whoishiring | ok | 51 | 2.2s |  |
+| workable | ok | 0 | 0.13s |  |
+| personio | ok | 0 | 0.13s |  |
+| remotive | ok | 16 | 0.52s |  |
+| arbeitnow | ok | 300 | 0.38s |  |
+| adzuna | ok | 1527 | 64.5s |  |
+| hn_whoishiring | ok | 51 | 21.65s |  |
 
 
 _This brief was produced by the JobHunt pipeline. It does not submit applications. Verify UK sponsorship claims on the GOV.UK Licensed Sponsor Register before applying._
