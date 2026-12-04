@@ -1,14 +1,14 @@
-# JobHunt brief, 2026-12-03
+# JobHunt brief, 2026-12-04
 
 
 ## Run summary
 
 - Sources run: **9**
-- Jobs fetched: **1894** (947 fresh, 947 previously seen)
-- Passed heuristic prefilter: **498** of 947
+- Jobs fetched: **1894** (927 fresh, 967 previously seen)
+- Passed heuristic prefilter: **443** of 927
 - Deep-scored with Gemini: **40**
 - Selected for tailoring: **0**
-- Wall time: **542.9s**
+- Wall time: **636.5s**
 
 Thresholds: heuristic >= 0.4, apply-ready >= 0.7.
 
@@ -26,25 +26,25 @@ _No jobs cleared the tailoring threshold today._
 
 
 
-- **IT Online Learning**, AI Engineer Placement Programme – No Experience Needed (0.66): no deep score [link](https://www.adzuna.co.uk/jobs/land/ad/5952900362?se=uF_fHOHu8RGFFK6QArUgFg&utm_medium=api&utm_source=3a0e1b6c&v=42CD6FA944853A16241D345EEC5A03FE473B3669)
+- **IT Online Learning**, AI Engineer Placement Programme – No Experience Needed (0.66): no deep score [link](https://www.adzuna.co.uk/jobs/land/ad/5989375759?se=nJrF9e3v8RGEpZ3820nhPw&utm_medium=api&utm_source=3a0e1b6c&v=EE53619459A5CE7E4413A73C40DE100FC8C3BBC9)
 
-- **IT Online Learning**, AI Engineer Placement Programme – No Experience Needed (0.66): no deep score [link](https://www.adzuna.co.uk/jobs/land/ad/5952900360?se=uF_fHOHu8RGFFK6QArUgFg&utm_medium=api&utm_source=3a0e1b6c&v=A62884676F592203209F10E3CE4882313F0A000D)
+- **IT Online Learning**, AI Engineer Placement Programme – No Experience Needed (0.66): no deep score [link](https://www.adzuna.co.uk/jobs/land/ad/5989375753?se=nJrF9e3v8RGEpZ3820nhPw&utm_medium=api&utm_source=3a0e1b6c&v=141A26648209674C4F6C857B11680C5C3DEF1B0F)
 
-- **IT Online Learning**, AI Engineer Placement Programme – No Experience Needed (0.66): no deep score [link](https://www.adzuna.co.uk/jobs/land/ad/5952912930?se=uF_fHOHu8RGFFK6QArUgFg&utm_medium=api&utm_source=3a0e1b6c&v=601F44198EC45A26FE52727B361BC743CF0ABBD3)
+- **Michael Page**, AI Engineer (m/w/d) LLM - 100 % Remote (0.66): no deep score [link](https://www.adzuna.de/details/5987491035?utm_medium=api&utm_source=3a0e1b6c)
 
-- **IT Online Learning**, AI Engineer Placement Programme – No Experience Needed (0.66): no deep score [link](https://www.adzuna.co.uk/jobs/land/ad/5952900366?se=uF_fHOHu8RGFFK6QArUgFg&utm_medium=api&utm_source=3a0e1b6c&v=2478645A51829C8E51C8C6138166E1779B55C338)
+- **Bayerischer Rundfunk**, Broadcast & Automation Engineer / Specialist (w/m/d) - Medien, KI und Remote-Workflows (0.66): no deep score [link](https://www.adzuna.de/land/ad/5970800466?se=9FYD-e3v8RGKxYgmmDyAZQ&utm_medium=api&utm_source=3a0e1b6c&v=55EBB5752233B118D34003C2744111B97DFC8AED)
 
-- **IT Online Learning**, AI Engineer Placement Programme – No Experience Needed (0.66): no deep score [link](https://www.adzuna.co.uk/jobs/land/ad/5952900350?se=uF_fHOHu8RGFFK6QArUgFg&utm_medium=api&utm_source=3a0e1b6c&v=A14D3371755B5C5E0AFE2B5EE80F4752C0F01C27)
+- **CIMA+**, Project Manager (0.66): no deep score [link](https://www.adzuna.ca/details/5988870521?utm_medium=api&utm_source=3a0e1b6c)
 
-- **IT Online Learning**, AI Engineer Placement Programme – No Experience Needed (0.66): no deep score [link](https://www.adzuna.co.uk/jobs/land/ad/5952912872?se=uF_fHOHu8RGFFK6QArUgFg&utm_medium=api&utm_source=3a0e1b6c&v=FD173E981E2EC84DA9F7A02C04722FE7D56A3D17)
+- **Insight Global**, AI Engineer (0.66): no deep score [link](https://www.adzuna.ca/details/5987602146?utm_medium=api&utm_source=3a0e1b6c)
 
-- **VANRATH**, AI Engineer (0.66): no deep score [link](https://www.adzuna.co.uk/jobs/land/ad/5952083573?se=uF_fHOHu8RGFFK6QArUgFg&utm_medium=api&utm_source=3a0e1b6c&v=12DFC9785F7E94594FBAE241372A8A949543FC12)
+- **Agnico Eagle**, Automation Engineer (0.66): no deep score [link](https://www.adzuna.ca/details/5978198531?utm_medium=api&utm_source=3a0e1b6c)
 
-- **IT Online Learning**, AI Engineer Placement Programme – No Experience Needed (0.66): no deep score [link](https://www.adzuna.co.uk/jobs/land/ad/5952912906?se=uF_fHOHu8RGFFK6QArUgFg&utm_medium=api&utm_source=3a0e1b6c&v=667808C4E36F70E72BF45BBA7A6D8AF94C6B9EAA)
+- **Sanofi**, Industrial Automation Engineer (0.66): no deep score [link](https://www.adzuna.ca/details/5989419852?utm_medium=api&utm_source=3a0e1b6c)
 
-- **IT Online Learning**, AI Engineer Placement Programme – No Experience Needed (0.66): no deep score [link](https://www.adzuna.co.uk/jobs/land/ad/5952900388?se=uF_fHOHu8RGFFK6QArUgFg&utm_medium=api&utm_source=3a0e1b6c&v=A7B80FB7C46EA10F35923D8E52EE29DCCD331CCF)
+- **UPS**, Automation Engineering Specialist (0.66): no deep score [link](https://www.adzuna.ca/details/5987607539?utm_medium=api&utm_source=3a0e1b6c)
 
-- **Opus Recruitment Solutions Ltd**, AI Engineer (0.66): no deep score [link](https://www.adzuna.co.uk/jobs/land/ad/5959579039?se=uF_fHOHu8RGFFK6QArUgFg&utm_medium=api&utm_source=3a0e1b6c&v=41CF568BBFD4C96FFA3B5F04D3DA0B81698FB310)
+- **Saltworks Technologies**, Controls and Automation Engineer (0.66): no deep score [link](https://www.adzuna.ca/details/5987655935?utm_medium=api&utm_source=3a0e1b6c)
 
 
 
@@ -52,18 +52,18 @@ _No jobs cleared the tailoring threshold today._
 
 | Source | Status | Count | Duration | Error |
 |--------|--------|-------|----------|-------|
-| greenhouse | FAIL | 0 | 4.26s | GET https://boards-api.greenhouse.io/v1/boards/deel/jobs failed after 3 attempts: Client error '404 Not Found' for url 'https://boards-api.greenhouse.io/v1/boards/deel/jobs?content=true'
+| greenhouse | FAIL | 0 | 4.55s | GET https://boards-api.greenhouse.io/v1/boards/deel/jobs failed after 3 attempts: Client error '404 Not Found' for url 'https://boards-api.greenhouse.io/v1/boards/deel/jobs?content=true'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404 |
-| lever | FAIL | 0 | 3.93s | GET https://api.lever.co/v0/postings/figma failed after 3 attempts: Client error '404 Not Found' for url 'https://api.lever.co/v0/postings/figma?mode=json'
+| lever | FAIL | 0 | 4.3s | GET https://api.lever.co/v0/postings/figma failed after 3 attempts: Client error '404 Not Found' for url 'https://api.lever.co/v0/postings/figma?mode=json'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404 |
-| ashby | FAIL | 0 | 4.12s | GET https://api.ashbyhq.com/posting-api/job-board/arc failed after 3 attempts: Client error '404 Not Found' for url 'https://api.ashbyhq.com/posting-api/job-board/arc?includeCompensation=true'
+| ashby | FAIL | 0 | 4.57s | GET https://api.ashbyhq.com/posting-api/job-board/arc failed after 3 attempts: Client error '404 Not Found' for url 'https://api.ashbyhq.com/posting-api/job-board/arc?includeCompensation=true'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404 |
-| workable | ok | 0 | 0.13s |  |
-| personio | ok | 0 | 0.06s |  |
-| remotive | ok | 16 | 0.4s |  |
-| arbeitnow | ok | 300 | 0.24s |  |
-| adzuna | ok | 1527 | 55.5s |  |
-| hn_whoishiring | ok | 51 | 2.7s |  |
+| workable | ok | 0 | 0.17s |  |
+| personio | ok | 0 | 0.16s |  |
+| remotive | ok | 16 | 0.5s |  |
+| arbeitnow | ok | 300 | 0.27s |  |
+| adzuna | ok | 1527 | 56.31s |  |
+| hn_whoishiring | ok | 51 | 4.73s |  |
 
 
 _This brief was produced by the JobHunt pipeline. It does not submit applications. Verify UK sponsorship claims on the GOV.UK Licensed Sponsor Register before applying._
