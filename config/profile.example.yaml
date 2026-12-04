@@ -1,0 +1,64 @@
+# Example profile. Copy to config/profile.yaml for local runs (that file is
+# gitignored), and paste your real profile into the PROFILE_YAML repository
+# secret for GitHub Actions. Never commit real contact details: this repo is
+# public.
+
+identity:
+  name: Alex Example
+  email: alex@example.com
+  phone: "+00 000 000 0000"
+  location: City, Country
+  linkedin: linkedin.com/in/example
+  github:
+  portfolio:
+
+summary: |
+  Automation developer with several years building RPA and LLM workflows for
+  finance operations. Core stack: UiPath, Power Automate, Python.
+
+competencies:
+  - UiPath
+  - Power Automate
+  - Python
+  - SQL
+  - Gemini API
+
+experience:
+  - company: Example Bank
+    role: Senior Automation Developer
+    location: City, Country
+    start: 2021-01
+    end: present
+    bullets:
+      - Built UiPath bots processing 100,000+ weekly records, cutting manual review by 20 hours a month.
+      - Shipped a Python and Gemini API workflow that triages customer complaints in real time.
+
+education:
+  - institution: Example University
+    degree: B.Eng. Computer Engineering
+    location: City, Country
+    start: 2013
+    end: 2018
+    notes:
+
+certifications:
+  - name: UiPath Certified Advanced RPA Developer
+    issuer: UiPath
+    date: 2021-12
+    status: active
+
+projects:
+  - name: Example Project
+    bullets:
+      - Built a daily job discovery pipeline in Python.
+
+languages:
+  - language: English
+    level: Native
+
+# Used by the scorer only. Never written into tailored CVs.
+context:
+  current_country: Country
+  needs_sponsorship: true
+  seniority: senior
+  open_to_relocation: true

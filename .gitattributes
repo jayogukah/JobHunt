@@ -1,0 +1,3 @@
+# run_log.csv is append-only. If two runs (or a run and a manual push) both
+# add rows, keep every row instead of raising a merge conflict.
+reports/run_log.csv merge=union
