@@ -34,6 +34,7 @@ import time
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from email.message import EmailMessage
+from pathlib import Path
 from typing import Any, Callable
 
 from src.config import load_profile, load_search, load_targets
@@ -213,12 +214,14 @@ def _tailor_and_render(
             log.warning(json.dumps({"event": "render_failed", "company": s.job.company, "title": s.job.title, "error": str(e)}))
 
 
-def _maybe_email(brief_path, run_date: date) -> None:
+def _maybe_email(brief_path, run_date: date, attachments: list[Path] | None = None) -> None:
     to_addr = os.environ.get("GMAIL_TO_ADDRESS")
     from_addr = os.environ.get("GMAIL_FROM_ADDRESS") or to_addr
     app_pw = os.environ.get("GMAIL_APP_PASSWORD")
     if not (to_addr and from_addr and app_pw):
         log.info("email skipped (GMAIL_* secrets not all set)")
+        if attachments:
+            log.warning("tailored CVs were generated but not delivered: set the GMAIL_* secrets to receive them by email")
         return
     body = brief_path.read_text(encoding="utf-8")
     msg = EmailMessage()
@@ -226,6 +229,15 @@ def _maybe_email(brief_path, run_date: date) -> None:
     msg["From"] = from_addr
     msg["To"] = to_addr
     msg.set_content(body)
+    for path in attachments or []:
+        if not path.exists():
+            continue
+        msg.add_attachment(
+            path.read_bytes(),
+            maintype="application",
+            subtype="vnd.openxmlformats-officedocument.wordprocessingml.document",
+            filename=path.name,
+        )
     try:
         with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as s:
             s.login(from_addr, app_pw)
@@ -294,6 +306,7 @@ def main(argv: list[str] | None = None) -> int:
     dedupe_days = int(search.get("dedupe_skip_days", 14))
     prune_days = int(search.get("dedupe_prune_days", DEFAULT_PRUNE_DAYS))
     max_age_days = int(search.get("max_job_age_days", 0) or 0)
+    publish_cvs = bool((search.get("privacy") or {}).get("publish_tailored_cvs", False))
 
     # State that the finally block reads. Pre-populated so partial runs can
     # still produce a brief.
@@ -435,17 +448,18 @@ def main(argv: list[str] | None = None) -> int:
         )
         try:
             brief_path = write_brief(run_date, results, top, close, stats)
-            write_jobs_json(run_date, scored_jobs)
+            write_jobs_json(run_date, scored_jobs, publish_cvs=publish_cvs)
             write_meta_json(run_date, results, stats)
             append_run_log(stats)
-            mirror_to_latest(run_date)
+            mirror_to_latest(run_date, include_tailored=publish_cvs)
         except Exception as e:  # noqa: BLE001
             log.exception("report writing failed: %s", e)
 
         # 7. Email (best-effort): send even on partial runs so the user sees
         # the failure.
         if brief_path and not args.dry_run and not args.no_email:
-            _maybe_email(brief_path, run_date)
+            cvs = [Path(s.tailored_cv_path) for s in top if s.tailored_cv_path]
+            _maybe_email(brief_path, run_date, attachments=cvs)
 
         # Console summary
         print(f"\nJobHunt {run_date.isoformat()} done in {stats.duration_s:.1f}s"

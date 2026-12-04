@@ -53,7 +53,7 @@ optional; without them those sources/features are skipped.
 
 Then populate the three YAML configs in `config/`:
 
-- **`profile.yaml`** — your master CV as structured data. Identity, summary,
+- **`profile.yaml`** (copy from `profile.example.yaml`; gitignored) — your master CV as structured data. Identity, summary,
   competencies, experience (with bulletised metrics), education,
   certifications, projects, languages, and a `context` block with
   `current_country`, `seniority`, `needs_sponsorship`, `open_to_relocation`.
@@ -96,7 +96,8 @@ python -m src.main
 Outputs land in `reports/{YYYY-MM-DD}/`:
 - `brief.md` — the daily brief with per-job detail
 - `jobs.json` — every scored job, for later analysis
-- `tailored/{company}_{role}.docx` — one per top pick
+- `tailored/{company}_{role}.docx` — one per top pick (local only; emailed
+  from Actions, never committed)
 
 And `reports/run_log.csv` accumulates run-over-run stats.
 
@@ -190,11 +191,24 @@ Before enabling it, add these repo secrets (Settings > Secrets and
 variables > Actions):
 
 - `GEMINI_API_KEY` (required)
+- `PROFILE_YAML` (required): the full text of your `config/profile.yaml`.
+  The repo is public, so the profile is never committed.
 - `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` (optional)
-- `GMAIL_APP_PASSWORD`, `GMAIL_FROM_ADDRESS`, `GMAIL_TO_ADDRESS` (optional)
+- `GMAIL_APP_PASSWORD`, `GMAIL_FROM_ADDRESS`, `GMAIL_TO_ADDRESS` (optional,
+  but needed to receive tailored CVs)
 
-The workflow commits `reports/{date}/` and `db/seen.sqlite` back to the
-branch so dedupe state and run history accumulate across days.
+## Privacy
+
+Tailored CVs contain your contact details, so by default they are never
+committed or uploaded as Actions artifacts (artifacts on a public repo can be
+downloaded by any signed-in GitHub user). They are attached to the daily
+brief email instead, and `jobs.json` carries no CV link. Set
+`privacy.publish_tailored_cvs: true` in `search.yaml` only if the repo is
+private.
+
+The workflow commits `reports/{date}/` (minus tailored CVs) and
+`db/seen.sqlite` back to the branch so dedupe state and run history
+accumulate across days.
 
 You can trigger a one-off run from the Actions tab with `workflow_dispatch`;
 it accepts `dry_run` and `only` inputs.

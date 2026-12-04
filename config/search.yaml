@@ -74,3 +74,9 @@ scoring:
 dedupe_skip_days: 14
 # Forget jobs not seen in this many days, which keeps db/seen.sqlite small.
 dedupe_prune_days: 60
+
+privacy:
+  # Tailored CVs contain your phone number and email. This repo is public,
+  # so by default they are emailed to you (GMAIL_* secrets) and never
+  # committed or uploaded. Set true only if the repo is private.
+  publish_tailored_cvs: false

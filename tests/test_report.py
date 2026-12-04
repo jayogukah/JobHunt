@@ -70,7 +70,7 @@ def test_write_brief_handles_empty_top_picks(tmp_path: Path, monkeypatch):
 def test_write_jobs_json_round_trip(tmp_path: Path, monkeypatch):
     monkeypatch.setattr("src.report.REPORTS_ROOT", tmp_path)
     s = _scored("Canonical", "Senior AI Engineer", 0.85)
-    path = write_jobs_json(date(2025, 4, 23), [s])
+    path = write_jobs_json(date(2025, 4, 23), [s], publish_cvs=True)
     data = json.loads(path.read_text(encoding="utf-8"))
     assert len(data) == 1
     # Flat PWA-friendly shape
@@ -121,7 +121,7 @@ def test_mirror_to_latest_copies_key_files(tmp_path: Path, monkeypatch):
     (day_dir / "meta.json").write_text("{}", encoding="utf-8")
     (day_dir / "tailored" / "example.docx").write_bytes(b"PK\x03\x04")
 
-    latest = mirror_to_latest(day)
+    latest = mirror_to_latest(day, include_tailored=True)
     assert (latest / "jobs.json").read_text() == "[]"
     assert (latest / "meta.json").read_text() == "{}"
     assert (latest / "brief.md").read_text() == "hi"
@@ -129,7 +129,7 @@ def test_mirror_to_latest_copies_key_files(tmp_path: Path, monkeypatch):
 
     # Re-running replaces the tailored folder cleanly, not merges.
     (day_dir / "tailored" / "example.docx").write_bytes(b"NEW")
-    mirror_to_latest(day)
+    mirror_to_latest(day, include_tailored=True)
     assert (latest / "tailored" / "example.docx").read_bytes() == b"NEW"
 
 
@@ -156,3 +156,19 @@ def test_brief_keeps_tables_intact_and_lists_warnings(tmp_path: Path, monkeypatc
     text = path.read_text(encoding="utf-8")
     assert "| lever | FAIL | 0 | 0.1s | line one line / two |" in text
     assert "Source warnings" in text and "'deel'" in text
+
+
+def test_cvs_are_private_by_default(tmp_path: Path, monkeypatch):
+    from src.report import mirror_to_latest
+
+    monkeypatch.setattr("src.report.REPORTS_ROOT", tmp_path)
+    day = date(2025, 4, 23)
+    data = json.loads(write_jobs_json(day, [_scored("Canonical", "Senior AI Engineer", 0.85)]).read_text())
+    assert data[0]["cv_path"] is None
+
+    (tmp_path / day.isoformat() / "tailored").mkdir(parents=True)
+    (tmp_path / day.isoformat() / "tailored" / "cv.docx").write_bytes(b"PK")
+    (tmp_path / "latest" / "tailored").mkdir(parents=True)
+    (tmp_path / "latest" / "tailored" / "old.docx").write_bytes(b"PK")
+    latest = mirror_to_latest(day)
+    assert not (latest / "tailored").exists()

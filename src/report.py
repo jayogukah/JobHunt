@@ -117,11 +117,11 @@ def write_brief(
     return out
 
 
-def write_jobs_json(run_date: date, scored: list[ScoredJob]) -> Path:
+def write_jobs_json(run_date: date, scored: list[ScoredJob], publish_cvs: bool = False) -> Path:
     day_dir = REPORTS_ROOT / run_date.isoformat()
     day_dir.mkdir(parents=True, exist_ok=True)
     out = day_dir / "jobs.json"
-    payload = [_scored_to_flat(s, run_date) for s in scored]
+    payload = [_scored_to_flat(s, run_date, publish_cvs=publish_cvs) for s in scored]
     out.write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
     log.info("wrote jobs.json: %s (%d rows)", out, len(payload))
     return out
@@ -164,7 +164,7 @@ def write_meta_json(
     return out
 
 
-def mirror_to_latest(run_date: date) -> Path:
+def mirror_to_latest(run_date: date, include_tailored: bool = False) -> Path:
     """Copy jobs.json, meta.json, and tailored/ from reports/{date}/ to
     reports/latest/ so consumers (PWA) have a stable URL.
 
@@ -182,7 +182,10 @@ def mirror_to_latest(run_date: date) -> Path:
 
     tailored_src = src_dir / "tailored"
     tailored_dst = latest / "tailored"
-    if tailored_src.exists():
+    if not include_tailored:
+        if tailored_dst.exists():
+            shutil.rmtree(tailored_dst)
+    elif tailored_src.exists():
         if tailored_dst.exists():
             shutil.rmtree(tailored_dst)
         shutil.copytree(tailored_src, tailored_dst)
@@ -213,7 +216,7 @@ def append_run_log(stats: RunStats) -> Path:
     return out
 
 
-def _scored_to_flat(s: ScoredJob, run_date: date) -> dict[str, Any]:
+def _scored_to_flat(s: ScoredJob, run_date: date, publish_cvs: bool = False) -> dict[str, Any]:
     """Flat, PWA-consumable representation. Keeps only fields the UI shows.
 
     cv_path is returned as a path relative to reports/{date}/ so consumers
@@ -222,7 +225,9 @@ def _scored_to_flat(s: ScoredJob, run_date: date) -> dict[str, Any]:
     """
     g = s.gemini
     cv_rel: str | None = None
-    if s.tailored_cv_path:
+    # Tailored CVs carry contact details. Unless publishing is switched on,
+    # they are emailed instead and jobs.json (which is public) has no link.
+    if s.tailored_cv_path and publish_cvs:
         p = Path(s.tailored_cv_path)
         # Normalise to "tailored/{file}.docx" even if a full filesystem path
         # was stored.

@@ -228,3 +228,34 @@ def test_full_run_marks_only_scored_jobs_and_stops_on_quota(tmp_path: Path, monk
         fresh, skip = store.partition([_job("Senior AI Automation Engineer A"), _job("Senior AI Automation Engineer B")])
     assert [j.title for j in skip] == ["Senior AI Automation Engineer A"]
     assert [j.title for j in fresh] == ["Senior AI Automation Engineer B"]
+
+
+def test_email_attaches_tailored_cvs(tmp_path: Path, monkeypatch):
+    sent = {}
+
+    class FakeSMTP:
+        def __init__(self, *a, **kw):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def login(self, *a):
+            pass
+
+        def send_message(self, msg):
+            sent["msg"] = msg
+
+    monkeypatch.setattr(main_mod.smtplib, "SMTP_SSL", FakeSMTP)
+    monkeypatch.setenv("GMAIL_TO_ADDRESS", "me@example.com")
+    monkeypatch.setenv("GMAIL_APP_PASSWORD", "pw")
+    brief = tmp_path / "brief.md"
+    brief.write_text("hello", encoding="utf-8")
+    cv = tmp_path / "acme_ai-engineer.docx"
+    cv.write_bytes(b"PK\x03\x04")
+    main_mod._maybe_email(brief, date(2026, 1, 1), attachments=[cv, tmp_path / "missing.docx"])
+    names = [p.get_filename() for p in sent["msg"].iter_attachments()]
+    assert names == ["acme_ai-engineer.docx"]

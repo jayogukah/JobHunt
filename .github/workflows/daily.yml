@@ -28,8 +28,12 @@ jobs:
     timeout-minutes: 25
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      # Full text of your profile YAML. Kept as a secret because the repo is
+      # public and the profile holds your contact details.
+      PROFILE_YAML: ${{ secrets.PROFILE_YAML }}
       ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
       ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+      # Needed to receive tailored CVs (sent as email attachments).
       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
       GMAIL_FROM_ADDRESS: ${{ secrets.GMAIL_FROM_ADDRESS }}
       GMAIL_TO_ADDRESS: ${{ secrets.GMAIL_TO_ADDRESS }}
@@ -50,6 +54,13 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+
+      - name: Check profile secret
+        run: |
+          if [ -z "${PROFILE_YAML:-}" ]; then
+            echo "::error::PROFILE_YAML secret is not set. Add your profile YAML under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
 
       - name: Run pipeline
         # Inputs arrive via env, never interpolated into the script, so a
@@ -80,7 +91,8 @@ jobs:
           [ -d "reports/$TODAY" ] && git add "reports/$TODAY"
           # reports/latest/ is mirrored from reports/{TODAY}/ by write_meta_json
           # + mirror_to_latest. The PWA reads this path via raw.githubusercontent.
-          [ -d "reports/latest" ] && git add -f "reports/latest"
+          # No -f: .gitignore keeps tailored CVs (personal data) out of git.
+          [ -d "reports/latest" ] && git add "reports/latest"
           [ -f reports/run_log.csv ] && git add reports/run_log.csv
           [ -f db/seen.sqlite ] && git add -f db/seen.sqlite
           if git diff --cached --quiet; then
@@ -108,7 +120,10 @@ jobs:
           # Today's folder only. The full reports/ tree and the dedupe DB
           # are already in git; uploading them daily would eat into the
           # free artifact storage quota if the repo is ever made private.
+          # Tailored CVs are excluded: artifacts on a public repo can be
+          # downloaded by any signed-in GitHub user. CVs arrive by email.
           path: |
             reports/${{ steps.today.outputs.date }}/
+            !reports/${{ steps.today.outputs.date }}/tailored/
           if-no-files-found: ignore
           retention-days: 7
