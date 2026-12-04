@@ -2,7 +2,7 @@
 
 Pipeline (when fully run):
   1. Fetch from all enabled sources
-  2. Normalize, then split via SeenStore into fresh vs previously-seen
+  2. Merge duplicate postings, drop stale ones, skip jobs Gemini already scored
   3. Heuristic prefilter + drop below min_heuristic_score
   4. Gemini deep scoring for the top-heuristic survivors (capped)
   5. Rank, select top N, tailor via Gemini, render DOCX
@@ -32,12 +32,12 @@ import smtplib
 import sys
 import time
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from email.message import EmailMessage
 from typing import Any, Callable
 
 from src.config import load_profile, load_search, load_targets
-from src.dedupe import SeenStore
+from src.dedupe import DEFAULT_PRUNE_DAYS, SeenStore, collapse_duplicates
 from src.models import Job, ScoredJob, SourceResult
 from src.report import RunStats, append_run_log, mirror_to_latest, write_brief, write_jobs_json, write_meta_json
 from src.score import filter_and_score, score_job_llm
@@ -58,6 +58,7 @@ log = logging.getLogger("jobhunt")
 # Defaults. Overridable via scoring config in search.yaml.
 DEFAULT_MAX_GEMINI_SCORED = 40
 DEFAULT_TIME_BUDGET_S = 1200  # 20 minutes; Actions timeout is 25.
+DEFAULT_TAILOR_RESERVE_S = 180
 
 
 @dataclass
@@ -120,11 +121,16 @@ def run_sources(
         t0 = time.monotonic()
         try:
             jobs = fn(slugs, search)
+            warnings = list(getattr(jobs, "warnings", []) or [])
+            jobs = list(jobs)
             if limit and len(jobs) > limit:
                 jobs = jobs[:limit]
             dur = round(time.monotonic() - t0, 2)
-            results.append(SourceResult(source=name, jobs=jobs, duration_s=dur))
-            log.info(json.dumps({"event": "source_done", "source": name, "count": len(jobs), "duration_s": dur}))
+            results.append(SourceResult(source=name, jobs=jobs, warnings=warnings, duration_s=dur))
+            log.info(json.dumps({
+                "event": "source_done", "source": name, "count": len(jobs),
+                "warnings": len(warnings), "duration_s": dur,
+            }))
         except Exception as e:  # noqa: BLE001
             dur = round(time.monotonic() - t0, 2)
             results.append(SourceResult(source=name, jobs=[], error=str(e), duration_s=dur))
@@ -136,13 +142,30 @@ def select_top_n_and_close(
     scored: list[ScoredJob],
     top_n: int,
     min_final_for_apply: float,
+    close_floor: float = 0.5,
 ) -> tuple[list[ScoredJob], list[ScoredJob]]:
-    """Return (top_n, close_misses) both sorted by final_score descending."""
-    ranked = sorted(scored, key=lambda s: s.final_score, reverse=True)
-    top = [s for s in ranked if s.final_score >= min_final_for_apply][:top_n]
+    """Return (top_n, close_misses), both sorted by Gemini fit descending.
+
+    Only Gemini-scored jobs qualify. The heuristic is a 0..1 keyword score on
+    a different scale; comparing it to the same 0.7 cutoff put unscored jobs
+    into "top picks".
+    """
+    ranked = sorted((s for s in scored if s.gemini), key=lambda s: s.gemini.fit_score, reverse=True)
+    top = [s for s in ranked if s.gemini.fit_score >= min_final_for_apply][:top_n]
     top_ids = {id(s) for s in top}
-    close = [s for s in ranked if 0.5 <= s.final_score < min_final_for_apply and id(s) not in top_ids][:10]
+    close = [
+        s for s in ranked
+        if close_floor <= s.gemini.fit_score < min_final_for_apply and id(s) not in top_ids
+    ][:10]
     return top, close
+
+
+def drop_stale(jobs: list[Job], max_age_days: int) -> list[Job]:
+    """Remove postings older than max_age_days. Undated jobs are kept."""
+    if max_age_days <= 0:
+        return list(jobs)
+    cutoff = datetime.now(tz=timezone.utc) - timedelta(days=max_age_days)
+    return [j for j in jobs if j.posted_at is None or j.posted_at >= cutoff]
 
 
 def split_llm_eligible(
@@ -159,14 +182,27 @@ def split_llm_eligible(
     return ranked[:max_llm], ranked[max_llm:]
 
 
-def _tailor_and_render(top: list[ScoredJob], profile: dict[str, Any], run_date: date, client) -> None:
-    # Import lazily so --dry-run and --no-tailor don't pull in google-generativeai.
+def _tailor_and_render(
+    top: list[ScoredJob],
+    profile: dict[str, Any],
+    run_date: date,
+    client,
+    deadline: float | None = None,
+) -> None:
+    # Import lazily so --dry-run and --no-tailor don't pull in the Gemini SDK.
+    from src.llm import QuotaExhausted
     from src.render import render_cv
     from src.tailor import tailor_cv
 
     for s in top:
+        if deadline is not None and time.monotonic() > deadline:
+            log.warning(json.dumps({"event": "tailor_time_budget", "remaining": len(top) - top.index(s)}))
+            break
         try:
             tailored = tailor_cv(client, s.job, profile)
+        except QuotaExhausted as e:
+            log.warning(json.dumps({"event": "gemini_quota_exhausted", "stage": "tailor", "error": str(e)}))
+            break
         except Exception as e:  # noqa: BLE001
             log.warning(json.dumps({"event": "tailor_failed", "company": s.job.company, "title": s.job.title, "error": str(e)}))
             continue
@@ -252,12 +288,18 @@ def main(argv: list[str] | None = None) -> int:
     top_n_cap = int(scoring_cfg.get("top_n_for_tailoring", 7))
     max_llm = int(scoring_cfg.get("max_gemini_scored", DEFAULT_MAX_GEMINI_SCORED))
     time_budget = float(scoring_cfg.get("time_budget_seconds", DEFAULT_TIME_BUDGET_S))
+    tailor_reserve = float(scoring_cfg.get("tailor_reserve_seconds", DEFAULT_TAILOR_RESERVE_S))
+    gemini_model = str(scoring_cfg.get("gemini_model") or "")
+    gemini_spacing = float(scoring_cfg.get("gemini_min_spacing_seconds", 12.0))
     dedupe_days = int(search.get("dedupe_skip_days", 14))
+    prune_days = int(search.get("dedupe_prune_days", DEFAULT_PRUNE_DAYS))
+    max_age_days = int(search.get("max_job_age_days", 0) or 0)
 
     # State that the finally block reads. Pre-populated so partial runs can
     # still produce a brief.
     results: list[SourceResult] = []
     all_jobs: list[Job] = []
+    unique_jobs: list[Job] = []
     fresh: list[Job] = []
     skipped: list[Job] = []
     scored_pairs: list[tuple] = []
@@ -274,10 +316,16 @@ def main(argv: list[str] | None = None) -> int:
         results = run_sources(registry, targets, search, only=only, limit=args.limit)
         all_jobs = [j for r in results for j in r.jobs]
 
-        # 2. dedupe
+        # 2. dedupe: merge same-role copies (multi-city posts, cross-source
+        # repeats), drop stale postings, then skip jobs Gemini already scored.
+        unique_jobs = drop_stale(collapse_duplicates(all_jobs), max_age_days)
         with SeenStore() as store:
-            fresh, skipped = store.partition(all_jobs, within_days=dedupe_days)
-        log.info(json.dumps({"event": "dedupe_done", "fresh": len(fresh), "skipped_seen": len(skipped)}))
+            fresh, skipped = store.partition(unique_jobs, within_days=dedupe_days)
+            pruned = store.prune(prune_days)
+        log.info(json.dumps({
+            "event": "dedupe_done", "fetched": len(all_jobs), "unique_current": len(unique_jobs),
+            "fresh": len(fresh), "skipped_scored": len(skipped), "pruned": pruned,
+        }))
 
         # 3. heuristic prefilter
         scored_pairs = filter_and_score(fresh, search, ctx)
@@ -287,7 +335,7 @@ def main(argv: list[str] | None = None) -> int:
             "event": "heuristic_done", "evaluated": len(scored_pairs), "passed": len(passed),
         }))
 
-        # 4. Gemini deep scoring — capped and time-budgeted
+        # 4. Gemini deep scoring, capped and time-budgeted
         gemini_client = None
         if args.dry_run:
             log.info(json.dumps({"event": "dry_run", "note": "skipping Gemini scoring and tailoring"}))
@@ -295,7 +343,7 @@ def main(argv: list[str] | None = None) -> int:
             try:
                 from src.llm import GeminiClient
 
-                gemini_client = GeminiClient()
+                gemini_client = GeminiClient(model=gemini_model, min_spacing_s=gemini_spacing)
             except Exception as e:  # noqa: BLE001
                 log.warning("Gemini client init failed: %s; continuing with heuristic only", e)
                 partial_reason = f"gemini_init_failed: {e}"
@@ -309,17 +357,25 @@ def main(argv: list[str] | None = None) -> int:
                 "deferred_to_heuristic": len(heuristic_only),
                 "budget_s": time_budget,
             }))
+            from src.llm import QuotaExhausted
+
+            # Stop scoring early enough that tailoring still fits.
+            scoring_budget = max(0.0, time_budget - tailor_reserve)
             for i, sj in enumerate(llm_jobs, start=1):
                 elapsed = time.monotonic() - t_start
-                if elapsed > time_budget:
+                if elapsed > scoring_budget:
                     partial_reason = (
-                        f"time_budget_exceeded after {i - 1}/{len(llm_jobs)} LLM scores "
-                        f"(elapsed {elapsed:.0f}s > budget {time_budget:.0f}s)"
+                        f"scoring time budget reached after {i - 1}/{len(llm_jobs)} LLM scores "
+                        f"(elapsed {elapsed:.0f}s > {scoring_budget:.0f}s); rest stay queued"
                     )
                     log.warning(json.dumps({"event": "gemini_time_budget", "scored": i - 1, "remaining": len(llm_jobs) - (i - 1)}))
                     break
                 try:
                     sj.gemini = score_job_llm(gemini_client, sj.job, profile)
+                except QuotaExhausted as e:
+                    partial_reason = f"Gemini free daily quota used up after {i - 1} scores; rest stay queued"
+                    log.warning(json.dumps({"event": "gemini_quota_exhausted", "stage": "score", "error": str(e)}))
+                    break
                 except Exception as e:  # noqa: BLE001
                     log.warning(json.dumps({
                         "event": "gemini_score_failed",
@@ -337,8 +393,10 @@ def main(argv: list[str] | None = None) -> int:
             if elapsed > time_budget:
                 partial_reason = partial_reason or f"time_budget_exceeded before tailoring (elapsed {elapsed:.0f}s)"
                 log.warning("skipping tailoring: over time budget")
+            elif gemini_client.quota_exhausted:
+                log.warning("skipping tailoring: Gemini daily quota exhausted")
             else:
-                _tailor_and_render(top, profile, run_date, gemini_client)
+                _tailor_and_render(top, profile, run_date, gemini_client, deadline=t_start + time_budget)
 
     except KeyboardInterrupt as e:
         partial_reason = partial_reason or f"interrupted: {e}"
@@ -347,10 +405,22 @@ def main(argv: list[str] | None = None) -> int:
         partial_reason = partial_reason or f"crashed: {type(e).__name__}: {e}"
         log.exception("pipeline crashed: %s", e)
     finally:
-        # 6. Reports — always write whatever state we reached.
+        # Remember which jobs Gemini scored, even on partial runs, so they
+        # are not re-scored tomorrow. Unscored jobs stay in the queue.
+        scored_now = [sj.job for sj in scored_jobs if sj.gemini]
+        if scored_now:
+            try:
+                with SeenStore() as store:
+                    for j in scored_now:
+                        store.mark_scored(j)
+            except Exception as e:  # noqa: BLE001
+                log.exception("could not record scored jobs: %s", e)
+
+        # 6. Reports: always write whatever state we reached.
         stats = RunStats(
             run_date=run_date.isoformat(),
             total_fetched=len(all_jobs),
+            unique_count=len(unique_jobs),
             fresh_count=len(fresh),
             dedup_skip=len(skipped),
             heuristic_evaluated=len(scored_pairs),
@@ -372,7 +442,7 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as e:  # noqa: BLE001
             log.exception("report writing failed: %s", e)
 
-        # 7. Email (best-effort) — send even on partial runs so the user sees
+        # 7. Email (best-effort): send even on partial runs so the user sees
         # the failure.
         if brief_path and not args.dry_run and not args.no_email:
             _maybe_email(brief_path, run_date)

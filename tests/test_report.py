@@ -144,3 +144,15 @@ def test_append_run_log_writes_header_once(tmp_path: Path, monkeypatch):
     assert rows[1][0] == "2025-04-23"
     assert rows[2][0] == "2025-04-23"
     assert len(rows) == 3  # header + 2 rows, no duplicate header
+
+
+def test_brief_keeps_tables_intact_and_lists_warnings(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr("src.report.REPORTS_ROOT", tmp_path)
+    results = [
+        SourceResult(source="greenhouse", jobs=[], warnings=["greenhouse 'deel': HTTP 404 Not Found"], duration_s=0.5),
+        SourceResult(source="lever", jobs=[], error="line one\nline | two", duration_s=0.1),
+    ]
+    path = write_brief(date(2025, 4, 23), results, [], [], RunStats(run_date="2025-04-23"))
+    text = path.read_text(encoding="utf-8")
+    assert "| lever | FAIL | 0 | 0.1s | line one line / two |" in text
+    assert "Source warnings" in text and "'deel'" in text

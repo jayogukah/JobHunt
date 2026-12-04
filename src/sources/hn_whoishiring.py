@@ -22,7 +22,7 @@ from typing import Any
 from src.models import Job
 from src.normalize import clean_html, detect_remote, parse_ts
 
-from .base import http_get_json
+from .base import JobList, fetch_many, http_get_json
 
 NAME = "hn_whoishiring"
 STORY_SEARCH = "https://hn.algolia.com/api/v1/search"
@@ -78,14 +78,18 @@ def fetch(targets: list[str], search: dict[str, Any]) -> list[Job]:  # noqa: ARG
     story_id = story.get("objectID") or story.get("story_id")
     if not story_id:
         return []
-    out: list[Job] = []
+    jobs = fetch_many(
+        search.get("keywords") or [],
+        lambda kw: fetch_comments_for_keyword(int(story_id), kw),
+        NAME,
+    )
+    out = JobList(warnings=jobs.warnings)
     seen_ids: set[str] = set()
-    for kw in search.get("keywords") or []:
-        for j in fetch_comments_for_keyword(int(story_id), kw):
-            if j.source_id in seen_ids:
-                continue
-            seen_ids.add(j.source_id)
-            out.append(j)
+    for j in jobs:
+        if j.source_id in seen_ids:
+            continue
+        seen_ids.add(j.source_id)
+        out.append(j)
     return out
 
 

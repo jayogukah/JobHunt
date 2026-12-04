@@ -102,10 +102,11 @@ Both files are written automatically by `src/report.py`:
 
 ## Filtering, sorting
 
-All client-side. Jobs are sorted by `fit_score` descending (falling back to
-`heuristic_score` when Gemini did not score a job). Filters:
+All client-side. Gemini-scored jobs come first, sorted by `fit_score`
+descending; jobs Gemini has not scored yet follow, shown as "Not scored yet"
+and sorted by `heuristic_score` (a different scale, so never mixed). Filters:
 
-- Min fit: `All`, `0.6+`, `0.7+`, `0.8+`
+- Min fit: `All`, `0.6+`, `0.7+`, `0.8+` (any non-`All` value hides unscored jobs)
 - Sponsorship: `All`, `Yes`, `Unclear` (`No` only hides when you pick one of the others)
 - Remote only: toggle
 

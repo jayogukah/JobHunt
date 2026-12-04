@@ -34,6 +34,7 @@ REPORTS_ROOT = Path(__file__).resolve().parent.parent / "reports"
 class RunStats:
     run_date: str
     total_fetched: int = 0
+    unique_count: int = 0
     fresh_count: int = 0
     dedup_skip: int = 0
     heuristic_evaluated: int = 0
@@ -69,7 +70,14 @@ def _env() -> Environment:
         lstrip_blocks=False,
     )
     env.filters["posted_age"] = _posted_age
+    env.filters["cell"] = _md_cell
     return env
+
+
+def _md_cell(value: Any, limit: int = 160) -> str:
+    """Make a value safe inside a markdown table cell: one line, no pipes."""
+    text = " ".join(str(value if value is not None else "").split()).replace("|", "/")
+    return text if len(text) <= limit else text[: limit - 3] + "..."
 
 
 def write_brief(
@@ -93,6 +101,7 @@ def write_brief(
         top_n=top_n,
         close_misses=close_misses,
         total_fetched=stats.total_fetched,
+        unique_count=stats.unique_count,
         fresh_count=stats.fresh_count,
         dedup_skip=stats.dedup_skip,
         heuristic_evaluated=stats.heuristic_evaluated,
@@ -130,6 +139,7 @@ def write_meta_json(
     payload = {
         "run_date": stats.run_date,
         "total_fetched": stats.total_fetched,
+        "unique_jobs": stats.unique_count,
         "total_scored": stats.gemini_scored or stats.heuristic_passed,
         "heuristic_passed": stats.heuristic_passed,
         "gemini_scored": stats.gemini_scored,
@@ -144,6 +154,7 @@ def write_meta_json(
                 "status": "ok" if r.ok else "failed",
                 "duration_s": r.duration_s,
                 "error": r.error or None,
+                "warnings": r.warnings,
             }
             for r in results
         },

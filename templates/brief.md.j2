@@ -8,7 +8,7 @@
 ## Run summary
 
 - Sources run: **{{ results | length }}**
-- Jobs fetched: **{{ total_fetched }}** ({{ fresh_count }} fresh, {{ dedup_skip }} previously seen)
+- Jobs fetched: **{{ total_fetched }}** ({{ unique_count }} unique and current; {{ fresh_count }} not yet deep-scored, {{ dedup_skip }} scored recently)
 - Passed heuristic prefilter: **{{ heuristic_passed }}** of {{ heuristic_evaluated }}
 - Deep-scored with Gemini: **{{ gemini_scored }}**
 - Selected for tailoring: **{{ top_n | length }}**
@@ -22,7 +22,7 @@ Thresholds: heuristic >= {{ min_heuristic }}, apply-ready >= {{ min_final }}.
 | # | Company | Role | Location | Remote | Fit | Sponsorship | Apply |
 |---|---------|------|----------|--------|-----|-------------|-------|
 {% for s in top_n -%}
-| {{ loop.index }} | {{ s.job.company }} | {{ s.job.title }} | {{ s.job.location or "-" }} | {{ "yes" if s.job.remote else ("no" if s.job.remote is sameas false else "?") }} | {{ "%.2f" | format(s.final_score) }} | {{ s.gemini.sponsorship_likely if s.gemini else "-" }} | [link]({{ s.job.apply_url }}) |
+| {{ loop.index }} | {{ s.job.company | cell }} | {{ s.job.title | cell }} | {{ (s.job.location or "-") | cell(60) }} | {{ "yes" if s.job.remote else ("no" if s.job.remote is sameas false else "?") }} | {{ "%.2f" | format(s.final_score) }} | {{ s.gemini.sponsorship_likely if s.gemini else "-" }} | [link]({{ s.job.apply_url }}) |
 {% endfor %}
 {% else %}
 _No jobs cleared the tailoring threshold today._
@@ -63,11 +63,11 @@ _No jobs cleared the tailoring threshold today._
 ---
 {% endfor %}
 
-## Skipped but close (0.5 to 0.7)
+## Skipped but close (0.5 to {{ min_final }})
 
 {% if close_misses %}
 {% for s in close_misses %}
-- **{{ s.job.company }}**, {{ s.job.title }} ({{ "%.2f" | format(s.final_score) }}): {{ s.gemini.why_skip if s.gemini else "no deep score" }} [link]({{ s.job.apply_url }})
+- **{{ s.job.company }}**, {{ s.job.title }} ({{ "%.2f" | format(s.final_score) }}): {{ s.gemini.why_skip or s.gemini.why_apply }} [link]({{ s.job.apply_url }})
 {% endfor %}
 {% else %}
 _None._
@@ -78,7 +78,17 @@ _None._
 | Source | Status | Count | Duration | Error |
 |--------|--------|-------|----------|-------|
 {% for r in results -%}
-| {{ r.source }} | {{ "ok" if r.ok else "FAIL" }} | {{ r.jobs | length }} | {{ r.duration_s }}s | {{ r.error or "" }} |
+| {{ r.source }} | {{ "ok" if r.ok else "FAIL" }}{% if r.ok and r.warnings %} ({{ r.warnings | length }} warning{{ "s" if r.warnings | length > 1 }}){% endif %} | {{ r.jobs | length }} | {{ r.duration_s }}s | {{ (r.error or "") | cell }} |
 {% endfor %}
+{% set warned = results | selectattr("warnings") | list %}
+{% if warned %}
+### Source warnings
+
+These targets failed but the rest of their source still ran. A 404 usually
+means the company slug in `config/targets.yaml` is wrong or the company moved ATS.
+
+{% for r in warned %}{% for w in r.warnings %}- {{ w | cell(300) }}
+{% endfor %}{% endfor %}
+{% endif %}
 
 _This brief was produced by the JobHunt pipeline. It does not submit applications. Verify UK sponsorship claims on the GOV.UK Licensed Sponsor Register before applying._

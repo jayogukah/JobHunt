@@ -12,7 +12,7 @@ from typing import Any
 from src.models import Job
 from src.normalize import clean_html, detect_remote, parse_ts, short_location
 
-from .base import http_get_json
+from .base import fetch_many, http_get_json
 
 NAME = "workable"
 LIST_URL = "https://apply.workable.com/api/v1/widget/accounts/{subdomain}"
@@ -34,10 +34,7 @@ def fetch_board(subdomain: str) -> list[Job]:
 
 
 def fetch(targets: list[str], search: dict[str, Any]) -> list[Job]:  # noqa: ARG001
-    out: list[Job] = []
-    for sub in targets:
-        out.extend(fetch_board(sub))
-    return out
+    return fetch_many(targets, fetch_board, NAME)
 
 
 def _to_job(subdomain: str, j: dict[str, Any]) -> Job:
