@@ -46,6 +46,9 @@ class RunStats:
     source_failures: list[str] = field(default_factory=list)
     duration_s: float = 0.0
     partial_reason: str | None = None
+    # Dry runs skip Gemini, so the brief shows a heuristic preview instead of
+    # top picks. Not written to run_log.csv.
+    dry_run: bool = False
 
 
 def _posted_age(s: ScoredJob) -> str:
@@ -71,6 +74,7 @@ def _env() -> Environment:
     )
     env.filters["posted_age"] = _posted_age
     env.filters["cell"] = _md_cell
+    env.filters["url"] = _md_url
     return env
 
 
@@ -80,12 +84,24 @@ def _md_cell(value: Any, limit: int = 160) -> str:
     return text if len(text) <= limit else text[: limit - 3] + "..."
 
 
+# Characters that end a markdown link destination or split a table row.
+_URL_ESCAPES = {" ": "%20", "(": "%28", ")": "%29", "|": "%7C", "<": "%3C", ">": "%3E", "[": "%5B", "]": "%5D"}
+
+
+def _md_url(value: Any) -> str:
+    """Percent-encode a URL so it is safe as a markdown link target and
+    inside a table cell. Already-encoded URLs are left unchanged."""
+    text = "".join(str(value or "").split())
+    return "".join(_URL_ESCAPES.get(ch, ch) for ch in text)
+
+
 def write_brief(
     run_date: date,
     results: list[SourceResult],
     top_n: list[ScoredJob],
     close_misses: list[ScoredJob],
     stats: RunStats,
+    preview: list[ScoredJob] | None = None,
 ) -> Path:
     """Render brief.md.j2 to reports/{date}/brief.md and return the path."""
     day_dir = REPORTS_ROOT / run_date.isoformat()
@@ -110,6 +126,8 @@ def write_brief(
         min_heuristic=stats.min_heuristic,
         min_final=stats.min_final,
         partial_reason=stats.partial_reason,
+        dry_run=stats.dry_run,
+        preview=preview or [],
         duration_s=round(stats.duration_s, 1),
     )
     out.write_text(text, encoding="utf-8")

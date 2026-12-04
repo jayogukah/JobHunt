@@ -100,11 +100,24 @@ jobs:
           else
             git commit -m "JobHunt: $TODAY run artefacts"
             # Retry if the branch moved while we ran (e.g. you pushed config).
+            # run_log.csv merges with the union driver (.gitattributes); for
+            # any other conflict today's artefacts win (-X theirs, which in a
+            # rebase means the commit being replayed). If the rebase still
+            # fails, abort it so the job fails cleanly, not half-rebased.
+            pushed=false
             for i in 1 2 3; do
-              if git push; then break; fi
+              if git push; then pushed=true; break; fi
               sleep $((i * 5))
-              git pull --rebase
+              if ! git pull --rebase -X theirs; then
+                git rebase --abort || true
+                echo "::error::Could not rebase run artefacts onto the updated branch."
+                exit 1
+              fi
             done
+            if [ "$pushed" != true ]; then
+              echo "::error::Push failed after 3 attempts."
+              exit 1
+            fi
           fi
 
       - name: Resolve run date

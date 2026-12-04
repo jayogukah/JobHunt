@@ -22,8 +22,21 @@ Thresholds: heuristic >= {{ min_heuristic }}, apply-ready >= {{ min_final }}.
 | # | Company | Role | Location | Remote | Fit | Sponsorship | Apply |
 |---|---------|------|----------|--------|-----|-------------|-------|
 {% for s in top_n -%}
-| {{ loop.index }} | {{ s.job.company | cell }} | {{ s.job.title | cell }} | {{ (s.job.location or "-") | cell(60) }} | {{ "yes" if s.job.remote else ("no" if s.job.remote is sameas false else "?") }} | {{ "%.2f" | format(s.final_score) }} | {{ s.gemini.sponsorship_likely if s.gemini else "-" }} | [link]({{ s.job.apply_url }}) |
+| {{ loop.index }} | {{ s.job.company | cell }} | {{ s.job.title | cell }} | {{ (s.job.location or "-") | cell(60) }} | {{ "yes" if s.job.remote else ("no" if s.job.remote is sameas false else "?") }} | {{ "%.2f" | format(s.final_score) }} | {{ s.gemini.sponsorship_likely if s.gemini else "-" }} | [link]({{ s.job.apply_url | url }}) |
 {% endfor %}
+{% elif dry_run %}
+_Dry run: Gemini scoring was skipped, so there are no top picks. These are the
+strongest heuristic matches, which a full run would send to Gemini first._
+
+{% if preview %}
+| # | Company | Role | Location | Remote | Heuristic | Apply |
+|---|---------|------|----------|--------|-----------|-------|
+{% for s in preview -%}
+| {{ loop.index }} | {{ s.job.company | cell }} | {{ s.job.title | cell }} | {{ (s.job.location or "-") | cell(60) }} | {{ "yes" if s.job.remote else ("no" if s.job.remote is sameas false else "?") }} | {{ "%.2f" | format(s.heuristic.score) }} | [link]({{ s.job.apply_url | url }}) |
+{% endfor %}
+{% else %}
+_No jobs passed the heuristic prefilter._
+{% endif %}
 {% else %}
 _No jobs cleared the tailoring threshold today._
 {% endif %}
@@ -38,7 +51,7 @@ _No jobs cleared the tailoring threshold today._
 - **Source:** {{ s.job.source }}
 - **Fit score:** {{ "%.2f" | format(s.final_score) }}
 - **Sponsorship signal:** {{ s.gemini.sponsorship_likely if s.gemini else "-" }}
-- **Apply:** [{{ s.job.apply_url }}]({{ s.job.apply_url }})
+- **Apply:** [{{ s.job.apply_url | url }}]({{ s.job.apply_url | url }})
 - **Tailored CV:** {% if s.tailored_cv_path %}[{{ s.tailored_cv_path }}]({{ s.tailored_cv_path }}){% else %}_not generated_{% endif %}
 
 {% if s.gemini %}
@@ -67,7 +80,7 @@ _No jobs cleared the tailoring threshold today._
 
 {% if close_misses %}
 {% for s in close_misses %}
-- **{{ s.job.company }}**, {{ s.job.title }} ({{ "%.2f" | format(s.final_score) }}): {{ s.gemini.why_skip or s.gemini.why_apply }} [link]({{ s.job.apply_url }})
+- **{{ s.job.company }}**, {{ s.job.title }} ({{ "%.2f" | format(s.final_score) }}): {{ s.gemini.why_skip or s.gemini.why_apply }} [link]({{ s.job.apply_url | url }})
 {% endfor %}
 {% else %}
 _None._

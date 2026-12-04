@@ -445,9 +445,14 @@ def main(argv: list[str] | None = None) -> int:
             source_failures=[r.source for r in results if not r.ok],
             duration_s=time.monotonic() - t_start,
             partial_reason=partial_reason,
+            dry_run=bool(args.dry_run),
+        )
+        preview = (
+            sorted(scored_jobs, key=lambda s: s.heuristic.score, reverse=True)[:10]
+            if args.dry_run else None
         )
         try:
-            brief_path = write_brief(run_date, results, top, close, stats)
+            brief_path = write_brief(run_date, results, top, close, stats, preview=preview)
             write_jobs_json(run_date, scored_jobs, publish_cvs=publish_cvs)
             write_meta_json(run_date, results, stats)
             append_run_log(stats)
