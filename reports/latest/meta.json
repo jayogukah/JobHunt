@@ -1,49 +1,49 @@
 {
-  "run_date": "2026-12-04",
-  "total_fetched": 1894,
+  "run_date": "2026-12-05",
+  "total_fetched": 1901,
   "total_scored": 40,
-  "heuristic_passed": 443,
+  "heuristic_passed": 507,
   "gemini_scored": 40,
   "top_n": 0,
   "min_heuristic": 0.4,
   "min_final": 0.7,
-  "duration_s": 636.55,
+  "duration_s": 539.91,
   "partial_reason": null,
   "sources": {
     "greenhouse": {
       "count": 0,
       "status": "failed",
-      "duration_s": 4.55,
+      "duration_s": 4.6,
       "error": "GET https://boards-api.greenhouse.io/v1/boards/deel/jobs failed after 3 attempts: Client error '404 Not Found' for url 'https://boards-api.greenhouse.io/v1/boards/deel/jobs?content=true'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
     },
     "lever": {
       "count": 0,
       "status": "failed",
-      "duration_s": 4.3,
+      "duration_s": 3.81,
       "error": "GET https://api.lever.co/v0/postings/figma failed after 3 attempts: Client error '404 Not Found' for url 'https://api.lever.co/v0/postings/figma?mode=json'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
     },
     "ashby": {
       "count": 0,
       "status": "failed",
-      "duration_s": 4.57,
+      "duration_s": 4.31,
       "error": "GET https://api.ashbyhq.com/posting-api/job-board/arc failed after 3 attempts: Client error '404 Not Found' for url 'https://api.ashbyhq.com/posting-api/job-board/arc?includeCompensation=true'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
     },
     "workable": {
       "count": 0,
       "status": "ok",
-      "duration_s": 0.17,
+      "duration_s": 0.21,
       "error": null
     },
     "personio": {
       "count": 0,
       "status": "ok",
-      "duration_s": 0.16,
+      "duration_s": 0.21,
       "error": null
     },
     "remotive": {
-      "count": 16,
+      "count": 15,
       "status": "ok",
-      "duration_s": 0.5,
+      "duration_s": 0.44,
       "error": null
     },
     "arbeitnow": {
@@ -53,15 +53,15 @@
       "error": null
     },
     "adzuna": {
-      "count": 1527,
+      "count": 1535,
       "status": "ok",
-      "duration_s": 56.31,
+      "duration_s": 51.8,
       "error": null
     },
     "hn_whoishiring": {
       "count": 51,
       "status": "ok",
-      "duration_s": 4.73,
+      "duration_s": 2.6,
       "error": null
     }
   }

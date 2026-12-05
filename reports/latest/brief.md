@@ -1,14 +1,14 @@
-# JobHunt brief, 2026-12-04
+# JobHunt brief, 2026-12-05
 
 
 ## Run summary
 
 - Sources run: **9**
-- Jobs fetched: **1894** (927 fresh, 967 previously seen)
-- Passed heuristic prefilter: **443** of 927
+- Jobs fetched: **1901** (973 fresh, 928 previously seen)
+- Passed heuristic prefilter: **507** of 973
 - Deep-scored with Gemini: **40**
 - Selected for tailoring: **0**
-- Wall time: **636.5s**
+- Wall time: **539.9s**
 
 Thresholds: heuristic >= 0.4, apply-ready >= 0.7.
 
@@ -26,25 +26,25 @@ _No jobs cleared the tailoring threshold today._
 
 
 
-- **IT Online Learning**, AI Engineer Placement Programme – No Experience Needed (0.66): no deep score [link](https://www.adzuna.co.uk/jobs/land/ad/5989375759?se=nJrF9e3v8RGEpZ3820nhPw&utm_medium=api&utm_source=3a0e1b6c&v=EE53619459A5CE7E4413A73C40DE100FC8C3BBC9)
+- **Bayerischer Rundfunk**, Broadcast & Automation Engineer / Specialist (w/m/d) - Medien, KI und Remote-Workflows (0.66): no deep score [link](https://www.adzuna.de/land/ad/5990006404?se=XmpdeL7w8RGd66TepZIIPg&utm_medium=api&utm_source=3a0e1b6c&v=8CB9887B2320AF36D797F9A13B05CDBBB9F1E1EF)
 
-- **IT Online Learning**, AI Engineer Placement Programme – No Experience Needed (0.66): no deep score [link](https://www.adzuna.co.uk/jobs/land/ad/5989375753?se=nJrF9e3v8RGEpZ3820nhPw&utm_medium=api&utm_source=3a0e1b6c&v=141A26648209674C4F6C857B11680C5C3DEF1B0F)
+- **CIMA+**, System Integrator (Renewable) (0.66): no deep score [link](https://www.adzuna.ca/details/5990296534?utm_medium=api&utm_source=3a0e1b6c)
 
-- **Michael Page**, AI Engineer (m/w/d) LLM - 100 % Remote (0.66): no deep score [link](https://www.adzuna.de/details/5987491035?utm_medium=api&utm_source=3a0e1b6c)
+- **CIMA+**, System Integrator (Renewable) (0.66): no deep score [link](https://www.adzuna.ca/details/5990296536?utm_medium=api&utm_source=3a0e1b6c)
 
-- **Bayerischer Rundfunk**, Broadcast & Automation Engineer / Specialist (w/m/d) - Medien, KI und Remote-Workflows (0.66): no deep score [link](https://www.adzuna.de/land/ad/5970800466?se=9FYD-e3v8RGKxYgmmDyAZQ&utm_medium=api&utm_source=3a0e1b6c&v=55EBB5752233B118D34003C2744111B97DFC8AED)
+- **Manpower**, Automation Engineer (0.66): no deep score [link](https://www.adzuna.ca/details/5989911835?utm_medium=api&utm_source=3a0e1b6c)
 
-- **CIMA+**, Project Manager (0.66): no deep score [link](https://www.adzuna.ca/details/5988870521?utm_medium=api&utm_source=3a0e1b6c)
-
-- **Insight Global**, AI Engineer (0.66): no deep score [link](https://www.adzuna.ca/details/5987602146?utm_medium=api&utm_source=3a0e1b6c)
+- **KB1 Group Inc.**, Automation Engineer (0.66): no deep score [link](https://www.adzuna.ca/details/5989426716?utm_medium=api&utm_source=3a0e1b6c)
 
 - **Agnico Eagle**, Automation Engineer (0.66): no deep score [link](https://www.adzuna.ca/details/5978198531?utm_medium=api&utm_source=3a0e1b6c)
 
-- **Sanofi**, Industrial Automation Engineer (0.66): no deep score [link](https://www.adzuna.ca/details/5989419852?utm_medium=api&utm_source=3a0e1b6c)
+- **Bronswerk Group**, Automation - Automation Engineer (0.66): no deep score [link](https://www.adzuna.ca/details/5989557920?utm_medium=api&utm_source=3a0e1b6c)
 
-- **UPS**, Automation Engineering Specialist (0.66): no deep score [link](https://www.adzuna.ca/details/5987607539?utm_medium=api&utm_source=3a0e1b6c)
+- **Cognizant**, QA Automation Engineer (0.66): no deep score [link](https://www.adzuna.ca/details/5989384433?utm_medium=api&utm_source=3a0e1b6c)
 
-- **Saltworks Technologies**, Controls and Automation Engineer (0.66): no deep score [link](https://www.adzuna.ca/details/5987655935?utm_medium=api&utm_source=3a0e1b6c)
+- **CEI**, QA Automation Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5989567520?se=1HblkL7w8RGIcuhQ5mYYug&utm_medium=api&utm_source=3a0e1b6c&v=B5D70CED5F20931DCC108DBD0FFD81C45E914FBC)
+
+- **Dorsett Controls**, SCADA Automation Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5984657396?se=1HblkL7w8RGIcuhQ5mYYug&utm_medium=api&utm_source=3a0e1b6c&v=53F7E46724B6D780864E472405775E7872CF5E3A)
 
 
 
@@ -52,18 +52,18 @@ _No jobs cleared the tailoring threshold today._
 
 | Source | Status | Count | Duration | Error |
 |--------|--------|-------|----------|-------|
-| greenhouse | FAIL | 0 | 4.55s | GET https://boards-api.greenhouse.io/v1/boards/deel/jobs failed after 3 attempts: Client error '404 Not Found' for url 'https://boards-api.greenhouse.io/v1/boards/deel/jobs?content=true'
+| greenhouse | FAIL | 0 | 4.6s | GET https://boards-api.greenhouse.io/v1/boards/deel/jobs failed after 3 attempts: Client error '404 Not Found' for url 'https://boards-api.greenhouse.io/v1/boards/deel/jobs?content=true'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404 |
-| lever | FAIL | 0 | 4.3s | GET https://api.lever.co/v0/postings/figma failed after 3 attempts: Client error '404 Not Found' for url 'https://api.lever.co/v0/postings/figma?mode=json'
+| lever | FAIL | 0 | 3.81s | GET https://api.lever.co/v0/postings/figma failed after 3 attempts: Client error '404 Not Found' for url 'https://api.lever.co/v0/postings/figma?mode=json'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404 |
-| ashby | FAIL | 0 | 4.57s | GET https://api.ashbyhq.com/posting-api/job-board/arc failed after 3 attempts: Client error '404 Not Found' for url 'https://api.ashbyhq.com/posting-api/job-board/arc?includeCompensation=true'
+| ashby | FAIL | 0 | 4.31s | GET https://api.ashbyhq.com/posting-api/job-board/arc failed after 3 attempts: Client error '404 Not Found' for url 'https://api.ashbyhq.com/posting-api/job-board/arc?includeCompensation=true'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404 |
-| workable | ok | 0 | 0.17s |  |
-| personio | ok | 0 | 0.16s |  |
-| remotive | ok | 16 | 0.5s |  |
+| workable | ok | 0 | 0.21s |  |
+| personio | ok | 0 | 0.21s |  |
+| remotive | ok | 15 | 0.44s |  |
 | arbeitnow | ok | 300 | 0.27s |  |
-| adzuna | ok | 1527 | 56.31s |  |
-| hn_whoishiring | ok | 51 | 4.73s |  |
+| adzuna | ok | 1535 | 51.8s |  |
+| hn_whoishiring | ok | 51 | 2.6s |  |
 
 
 _This brief was produced by the JobHunt pipeline. It does not submit applications. Verify UK sponsorship claims on the GOV.UK Licensed Sponsor Register before applying._

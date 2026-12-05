@@ -221,3 +221,4 @@ run_date,total_fetched,fresh,dedup_skip,heuristic_evaluated,heuristic_passed,gem
 2026-12-02,1894,973,921,973,499,29,6,1281.82,greenhouse;lever;ashby,time_budget_exceeded after 31/40 LLM scores (elapsed 1282s > budget 1200s)
 2026-12-03,1894,947,947,947,498,40,0,542.87,greenhouse;lever;ashby,
 2026-12-04,1894,927,967,927,443,40,0,636.55,greenhouse;lever;ashby,
+2026-12-05,1901,973,928,973,507,40,0,539.91,greenhouse;lever;ashby,
