@@ -1,83 +1,50 @@
-# JobHunt brief, 2026-12-07
+# JobHunt brief, 2026-12-08
 
 
 ## Run summary
 
 - Sources run: **9**
-- Jobs fetched: **1850** (841 fresh, 1009 previously seen)
-- Passed heuristic prefilter: **444** of 841
+- Jobs fetched: **1890** (784 fresh, 1106 previously seen)
+- Passed heuristic prefilter: **381** of 784
 - Deep-scored with Gemini: **40**
-- Selected for tailoring: **1**
-- Wall time: **611.7s**
+- Selected for tailoring: **0**
+- Wall time: **671.9s**
 
 Thresholds: heuristic >= 0.4, apply-ready >= 0.7.
 
 ## Top picks
 
 
-| # | Company | Role | Location | Remote | Fit | Sponsorship | Apply |
-|---|---------|------|----------|--------|-----|-------------|-------|
-| 1 | MuchBetter | Automation Engineer | UK | yes | 0.85 | unclear | [link](https://www.adzuna.co.uk/jobs/details/5985988393?utm_medium=api&utm_source=3a0e1b6c) |
-
+_No jobs cleared the tailoring threshold today._
 
 
 ## Per-job detail
 
-
-### 1. Automation Engineer, MuchBetter
-
-- **Location:** UK (remote)
-- **Posted:** 5 days ago
-- **Source:** adzuna
-- **Fit score:** 0.85
-- **Sponsorship signal:** unclear
-- **Apply:** [https://www.adzuna.co.uk/jobs/details/5985988393?utm_medium=api&utm_source=3a0e1b6c](https://www.adzuna.co.uk/jobs/details/5985988393?utm_medium=api&utm_source=3a0e1b6c)
-- **Tailored CV:** [/home/runner/work/JobHunt/JobHunt/reports/2026-12-07/tailored/muchbetter_automation-engineer.docx](/home/runner/work/JobHunt/JobHunt/reports/2026-12-07/tailored/muchbetter_automation-engineer.docx)
-
-
-**Why apply.** The role directly matches your Power Automate background and finance operations experience from your time at KPMG and Sterling Bank. You can build the requested Microsoft Teams and Copilot workflows using your certified skills, and the position offers remote work in Europe.
-
-**Strengths matched.**
-- Power Automate and Microsoft Copilot Studio stack match
-- Remote flexibility across Europe
-- Finance and operations domain background
-
-
-**Gaps to address.**
-- Snowflake data platform experience not highlighted in profile
-
-
-**Red flags.**
-- No explicit mention of visa sponsorship in the posting excerpt
-
-
-
----
 
 
 ## Skipped but close (0.5 to 0.7)
 
 
 
-- **Mercor**, Electrical Test Automation Engineer (0.66): no deep score [link](https://www.adzuna.de/details/5862883235?utm_medium=api&utm_source=3a0e1b6c)
+- **Diedre Moire Corp.**, Automation Engineer (0.66): no deep score [link](https://www.adzuna.com/details/5993845719?utm_medium=api&utm_source=3a0e1b6c)
 
-- **Diedre Moire Corp.**, Automation Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5992768063?se=ALpmZGzy8RGN2fL3nI9OUQ&utm_medium=api&utm_source=3a0e1b6c&v=165F40F321CC4196847D4835D9280D81E680A46E)
+- **Diedre Moire Corp.**, Automation Engineer (0.66): no deep score [link](https://www.adzuna.com/details/5993835735?utm_medium=api&utm_source=3a0e1b6c)
 
-- **Diedre Moire Corp.**, Automation Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5992767477?se=ALpmZGzy8RGN2fL3nI9OUQ&utm_medium=api&utm_source=3a0e1b6c&v=B7498C1132BA9CD97DD9E89610F63CC7E332CF54)
+- **Dorsett Controls**, SCADA Automation Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5984657396?se=zmgH2S7z8RGQ_dNvClMZTQ&utm_medium=api&utm_source=3a0e1b6c&v=53F7E46724B6D780864E472405775E7872CF5E3A)
 
-- **Diedre Moire Corp.**, Automation Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5992767529?se=ALpmZGzy8RGN2fL3nI9OUQ&utm_medium=api&utm_source=3a0e1b6c&v=0F2A0381059ECC7F876C0EEE29E3BBA47ABE027C)
+- **Qualitest**, AI Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5924329560?se=MI-I2S7z8RGLGqjSh8AjvA&utm_medium=api&utm_source=3a0e1b6c&v=636368BE9343F91295748CBBC5FD11D6174385F2)
 
-- **Diedre Moire Corp.**, Automation Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5992769565?se=ALpmZGzy8RGN2fL3nI9OUQ&utm_medium=api&utm_source=3a0e1b6c&v=82007E237A208E03779C6D69249581BE34E13367)
+- **Qualitest**, AI Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5924329486?se=MI-I2S7z8RGLGqjSh8AjvA&utm_medium=api&utm_source=3a0e1b6c&v=814B18ACD03556CCE5B6DD44C8BE8AB8C7A73535)
 
-- **Diedre Moire Corp.**, Automation Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5992769584?se=ALpmZGzy8RGN2fL3nI9OUQ&utm_medium=api&utm_source=3a0e1b6c&v=8FC2495D7F1A2AE6CB5ED5DDDDB2F014865964C8)
+- **Qualitest**, AI Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5924329857?se=MI-I2S7z8RGLGqjSh8AjvA&utm_medium=api&utm_source=3a0e1b6c&v=5DA9A30D61CB6C2DCBF6BEA06399F7EAD57CFF68)
 
-- **Diedre Moire Corp.**, Automation Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5992752581?se=ALpmZGzy8RGN2fL3nI9OUQ&utm_medium=api&utm_source=3a0e1b6c&v=F4AAC3A9BBB28513E9E3F3F1FEB62DFB45375B2D)
+- **Qualitest**, AI Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5924329839?se=MI-I2S7z8RGLGqjSh8AjvA&utm_medium=api&utm_source=3a0e1b6c&v=9E6703F2A934D66E3E606905A6AAEFCCF8C22956)
 
-- **Diedre Moire Corp.**, Automation Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5992752943?se=ALpmZGzy8RGN2fL3nI9OUQ&utm_medium=api&utm_source=3a0e1b6c&v=5995F6BF5482E88973EE52546A9CF54EFC6CBF32)
+- **Qualitest**, AI Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5924329778?se=MI-I2S7z8RGLGqjSh8AjvA&utm_medium=api&utm_source=3a0e1b6c&v=1DF36351710AE16B47A64B4D021951083BF4A99F)
 
-- **Diedre Moire Corp.**, Automation Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5992765745?se=ALpmZGzy8RGN2fL3nI9OUQ&utm_medium=api&utm_source=3a0e1b6c&v=E6D0F0B7D350B8617E3CA60D1984E6046A46CB1B)
+- **Qualitest**, AI Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5924329581?se=MI-I2S7z8RGLGqjSh8AjvA&utm_medium=api&utm_source=3a0e1b6c&v=B653D4619BD32B8A8802DB4971E57797A477E666)
 
-- **Diedre Moire Corp.**, Automation Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5992764956?se=ALpmZGzy8RGN2fL3nI9OUQ&utm_medium=api&utm_source=3a0e1b6c&v=84B76EC6BFF6A97E9D0DE82BEF4943AB1C455E2D)
+- **Qualitest**, AI Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5924329496?se=MI-I2S7z8RGLGqjSh8AjvA&utm_medium=api&utm_source=3a0e1b6c&v=912F977C2B632B33DFA94BF0E02C97F05E33173A)
 
 
 
@@ -85,18 +52,18 @@ Thresholds: heuristic >= 0.4, apply-ready >= 0.7.
 
 | Source | Status | Count | Duration | Error |
 |--------|--------|-------|----------|-------|
-| greenhouse | FAIL | 0 | 5.42s | GET https://boards-api.greenhouse.io/v1/boards/deel/jobs failed after 3 attempts: Client error '404 Not Found' for url 'https://boards-api.greenhouse.io/v1/boards/deel/jobs?content=true'
+| greenhouse | FAIL | 0 | 4.41s | GET https://boards-api.greenhouse.io/v1/boards/deel/jobs failed after 3 attempts: Client error '404 Not Found' for url 'https://boards-api.greenhouse.io/v1/boards/deel/jobs?content=true'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404 |
-| lever | FAIL | 0 | 3.84s | GET https://api.lever.co/v0/postings/figma failed after 3 attempts: Client error '404 Not Found' for url 'https://api.lever.co/v0/postings/figma?mode=json'
+| lever | FAIL | 0 | 4.73s | GET https://api.lever.co/v0/postings/figma failed after 3 attempts: Client error '404 Not Found' for url 'https://api.lever.co/v0/postings/figma?mode=json'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404 |
-| ashby | FAIL | 0 | 4.32s | GET https://api.ashbyhq.com/posting-api/job-board/arc failed after 3 attempts: Client error '404 Not Found' for url 'https://api.ashbyhq.com/posting-api/job-board/arc?includeCompensation=true'
+| ashby | FAIL | 0 | 4.46s | GET https://api.ashbyhq.com/posting-api/job-board/arc failed after 3 attempts: Client error '404 Not Found' for url 'https://api.ashbyhq.com/posting-api/job-board/arc?includeCompensation=true'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404 |
-| workable | ok | 0 | 0.14s |  |
-| personio | ok | 0 | 0.18s |  |
-| remotive | ok | 14 | 0.48s |  |
-| arbeitnow | ok | 300 | 0.33s |  |
-| adzuna | ok | 1485 | 87.59s |  |
-| hn_whoishiring | ok | 51 | 20.21s |  |
+| workable | ok | 0 | 0.16s |  |
+| personio | ok | 0 | 0.16s |  |
+| remotive | ok | 15 | 0.73s |  |
+| arbeitnow | ok | 300 | 0.45s |  |
+| adzuna | ok | 1524 | 117.49s |  |
+| hn_whoishiring | ok | 51 | 2.24s |  |
 
 
 _This brief was produced by the JobHunt pipeline. It does not submit applications. Verify UK sponsorship claims on the GOV.UK Licensed Sponsor Register before applying._
