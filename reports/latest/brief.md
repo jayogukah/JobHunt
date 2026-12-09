@@ -1,14 +1,14 @@
-# JobHunt brief, 2026-12-08
+# JobHunt brief, 2026-12-09
 
 
 ## Run summary
 
 - Sources run: **9**
-- Jobs fetched: **1890** (784 fresh, 1106 previously seen)
-- Passed heuristic prefilter: **381** of 784
+- Jobs fetched: **1835** (759 fresh, 1076 previously seen)
+- Passed heuristic prefilter: **341** of 759
 - Deep-scored with Gemini: **40**
 - Selected for tailoring: **0**
-- Wall time: **671.9s**
+- Wall time: **635.1s**
 
 Thresholds: heuristic >= 0.4, apply-ready >= 0.7.
 
@@ -26,25 +26,25 @@ _No jobs cleared the tailoring threshold today._
 
 
 
-- **Diedre Moire Corp.**, Automation Engineer (0.66): no deep score [link](https://www.adzuna.com/details/5993845719?utm_medium=api&utm_source=3a0e1b6c)
+- **Apex Systems**, Automation Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5956215409?se=hDPQNAv08RGlS_ufbkt3EA&utm_medium=api&utm_source=3a0e1b6c&v=907FA7FFE8057FEA8342ED78281F19F32610FB8F)
 
-- **Diedre Moire Corp.**, Automation Engineer (0.66): no deep score [link](https://www.adzuna.com/details/5993835735?utm_medium=api&utm_source=3a0e1b6c)
+- **MphasiS Corporation USA**, Senior OpenShift & AI Automation Engineer (0.62): no deep score [link](https://www.adzuna.com/land/ad/5978874204?se=Uqf2HAv08RGytL_ryg6pFg&utm_medium=api&utm_source=3a0e1b6c&v=154450CA689AE425CEF451943B54CC123D8CEE38)
 
-- **Dorsett Controls**, SCADA Automation Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5984657396?se=zmgH2S7z8RGQ_dNvClMZTQ&utm_medium=api&utm_source=3a0e1b6c&v=53F7E46724B6D780864E472405775E7872CF5E3A)
+- **Accenture**, Physical AI Automation Engineer / Senior Engineer (0.62): no deep score [link](https://www.adzuna.com/land/ad/5880871971?se=Uqf2HAv08RGytL_ryg6pFg&utm_medium=api&utm_source=3a0e1b6c&v=7C06E5B7D4F390331E5999EF66C689EA11426F5D)
 
-- **Qualitest**, AI Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5924329560?se=MI-I2S7z8RGLGqjSh8AjvA&utm_medium=api&utm_source=3a0e1b6c&v=636368BE9343F91295748CBBC5FD11D6174385F2)
+- **Accenture**, Physical AI Automation Engineer / Senior Engineer (0.62): no deep score [link](https://www.adzuna.com/land/ad/5880860802?se=Uqf2HAv08RGytL_ryg6pFg&utm_medium=api&utm_source=3a0e1b6c&v=74F530176719B558162C2374B4804A878DC2DDD5)
 
-- **Qualitest**, AI Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5924329486?se=MI-I2S7z8RGLGqjSh8AjvA&utm_medium=api&utm_source=3a0e1b6c&v=814B18ACD03556CCE5B6DD44C8BE8AB8C7A73535)
+- **Accenture**, Physical AI Automation Engineer / Senior Engineer (0.62): no deep score [link](https://www.adzuna.com/land/ad/5880850942?se=Uqf2HAv08RGytL_ryg6pFg&utm_medium=api&utm_source=3a0e1b6c&v=951F5B5B99CB652F02ED70F0F71E0E7DB99F30F6)
 
-- **Qualitest**, AI Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5924329857?se=MI-I2S7z8RGLGqjSh8AjvA&utm_medium=api&utm_source=3a0e1b6c&v=5DA9A30D61CB6C2DCBF6BEA06399F7EAD57CFF68)
+- **Accenture**, Physical AI Automation Engineer / Senior Engineer (0.62): no deep score [link](https://www.adzuna.com/land/ad/5880850837?se=Uqf2HAv08RGytL_ryg6pFg&utm_medium=api&utm_source=3a0e1b6c&v=3454F0345C8F3D12E21C1125C3B8E5A3C58D5618)
 
-- **Qualitest**, AI Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5924329839?se=MI-I2S7z8RGLGqjSh8AjvA&utm_medium=api&utm_source=3a0e1b6c&v=9E6703F2A934D66E3E606905A6AAEFCCF8C22956)
+- **Accenture**, Physical AI Automation Engineer / Senior Engineer (0.62): no deep score [link](https://www.adzuna.com/land/ad/5880864164?se=Uqf2HAv08RGytL_ryg6pFg&utm_medium=api&utm_source=3a0e1b6c&v=922272D9B65594E95CEB6D52901C9F5A0C743435)
 
-- **Qualitest**, AI Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5924329778?se=MI-I2S7z8RGLGqjSh8AjvA&utm_medium=api&utm_source=3a0e1b6c&v=1DF36351710AE16B47A64B4D021951083BF4A99F)
+- **Accenture**, Physical AI Automation Engineer / Senior Engineer (0.62): no deep score [link](https://www.adzuna.com/land/ad/5880864072?se=Uqf2HAv08RGytL_ryg6pFg&utm_medium=api&utm_source=3a0e1b6c&v=EAB6532F36CA02D5B23EED2880842A1AC473C108)
 
-- **Qualitest**, AI Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5924329581?se=MI-I2S7z8RGLGqjSh8AjvA&utm_medium=api&utm_source=3a0e1b6c&v=B653D4619BD32B8A8802DB4971E57797A477E666)
+- **Accenture**, Physical AI Automation Engineer / Senior Engineer (0.62): no deep score [link](https://www.adzuna.com/land/ad/5880877886?se=Uqf2HAv08RGytL_ryg6pFg&utm_medium=api&utm_source=3a0e1b6c&v=B2A71B0699436B1BA0C9033BFF04D12A64EC3D3C)
 
-- **Qualitest**, AI Engineer (0.66): no deep score [link](https://www.adzuna.com/land/ad/5924329496?se=MI-I2S7z8RGLGqjSh8AjvA&utm_medium=api&utm_source=3a0e1b6c&v=912F977C2B632B33DFA94BF0E02C97F05E33173A)
+- **Accenture**, Physical AI Automation Engineer / Senior Engineer (0.62): no deep score [link](https://www.adzuna.com/land/ad/5880875638?se=Uqf2HAv08RGytL_ryg6pFg&utm_medium=api&utm_source=3a0e1b6c&v=662DC93157EBB9B600307389543B7EFFCD3B07E1)
 
 
 
@@ -52,18 +52,18 @@ _No jobs cleared the tailoring threshold today._
 
 | Source | Status | Count | Duration | Error |
 |--------|--------|-------|----------|-------|
-| greenhouse | FAIL | 0 | 4.41s | GET https://boards-api.greenhouse.io/v1/boards/deel/jobs failed after 3 attempts: Client error '404 Not Found' for url 'https://boards-api.greenhouse.io/v1/boards/deel/jobs?content=true'
+| greenhouse | FAIL | 0 | 4.36s | GET https://boards-api.greenhouse.io/v1/boards/deel/jobs failed after 3 attempts: Client error '404 Not Found' for url 'https://boards-api.greenhouse.io/v1/boards/deel/jobs?content=true'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404 |
-| lever | FAIL | 0 | 4.73s | GET https://api.lever.co/v0/postings/figma failed after 3 attempts: Client error '404 Not Found' for url 'https://api.lever.co/v0/postings/figma?mode=json'
+| lever | FAIL | 0 | 4.65s | GET https://api.lever.co/v0/postings/figma failed after 3 attempts: Client error '404 Not Found' for url 'https://api.lever.co/v0/postings/figma?mode=json'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404 |
-| ashby | FAIL | 0 | 4.46s | GET https://api.ashbyhq.com/posting-api/job-board/arc failed after 3 attempts: Client error '404 Not Found' for url 'https://api.ashbyhq.com/posting-api/job-board/arc?includeCompensation=true'
+| ashby | FAIL | 0 | 4.17s | GET https://api.ashbyhq.com/posting-api/job-board/arc failed after 3 attempts: Client error '404 Not Found' for url 'https://api.ashbyhq.com/posting-api/job-board/arc?includeCompensation=true'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404 |
-| workable | ok | 0 | 0.16s |  |
-| personio | ok | 0 | 0.16s |  |
-| remotive | ok | 15 | 0.73s |  |
-| arbeitnow | ok | 300 | 0.45s |  |
-| adzuna | ok | 1524 | 117.49s |  |
-| hn_whoishiring | ok | 51 | 2.24s |  |
+| workable | ok | 0 | 0.07s |  |
+| personio | ok | 0 | 0.21s |  |
+| remotive | ok | 13 | 0.81s |  |
+| arbeitnow | ok | 300 | 0.52s |  |
+| adzuna | ok | 1471 | 108.59s |  |
+| hn_whoishiring | ok | 51 | 29.6s |  |
 
 
 _This brief was produced by the JobHunt pipeline. It does not submit applications. Verify UK sponsorship claims on the GOV.UK Licensed Sponsor Register before applying._
