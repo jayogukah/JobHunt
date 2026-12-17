@@ -1,67 +1,67 @@
 {
-  "run_date": "2026-12-16",
-  "total_fetched": 1932,
-  "total_scored": 38,
-  "heuristic_passed": 596,
-  "gemini_scored": 38,
+  "run_date": "2026-12-17",
+  "total_fetched": 1897,
+  "total_scored": 40,
+  "heuristic_passed": 497,
+  "gemini_scored": 40,
   "top_n": 0,
   "min_heuristic": 0.4,
   "min_final": 0.7,
-  "duration_s": 1311.93,
-  "partial_reason": "time_budget_exceeded after 39/40 LLM scores (elapsed 1312s > budget 1200s)",
+  "duration_s": 565.52,
+  "partial_reason": null,
   "sources": {
     "greenhouse": {
       "count": 0,
       "status": "failed",
-      "duration_s": 4.87,
+      "duration_s": 4.53,
       "error": "GET https://boards-api.greenhouse.io/v1/boards/deel/jobs failed after 3 attempts: Client error '404 Not Found' for url 'https://boards-api.greenhouse.io/v1/boards/deel/jobs?content=true'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
     },
     "lever": {
       "count": 0,
       "status": "failed",
-      "duration_s": 4.52,
+      "duration_s": 4.71,
       "error": "GET https://api.lever.co/v0/postings/figma failed after 3 attempts: Client error '404 Not Found' for url 'https://api.lever.co/v0/postings/figma?mode=json'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
     },
     "ashby": {
       "count": 0,
       "status": "failed",
-      "duration_s": 4.16,
+      "duration_s": 4.08,
       "error": "GET https://api.ashbyhq.com/posting-api/job-board/arc failed after 3 attempts: Client error '404 Not Found' for url 'https://api.ashbyhq.com/posting-api/job-board/arc?includeCompensation=true'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
     },
     "workable": {
       "count": 0,
       "status": "ok",
-      "duration_s": 0.15,
+      "duration_s": 0.1,
       "error": null
     },
     "personio": {
       "count": 0,
       "status": "ok",
-      "duration_s": 0.31,
+      "duration_s": 0.24,
       "error": null
     },
     "remotive": {
       "count": 12,
       "status": "ok",
-      "duration_s": 0.43,
+      "duration_s": 0.35,
       "error": null
     },
     "arbeitnow": {
       "count": 300,
       "status": "ok",
-      "duration_s": 0.23,
+      "duration_s": 0.28,
       "error": null
     },
     "adzuna": {
-      "count": 1569,
+      "count": 1534,
       "status": "ok",
-      "duration_s": 55.31,
+      "duration_s": 71.73,
       "error": null
     },
     "hn_whoishiring": {
       "count": 51,
       "status": "ok",
-      "duration_s": 13.1,
+      "duration_s": 9.95,
       "error": null
     }
   }
