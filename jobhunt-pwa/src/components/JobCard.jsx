@@ -9,8 +9,11 @@ import {
 } from "../utils/format";
 
 export default function JobCard({ job, onOpen, index }) {
-  const fit = job.fit_score ?? job.heuristic_score ?? 0;
-  const sc = scoreColor(fit);
+  // Only Gemini fit scores are shown as a percentage. Unscored jobs are
+  // queued for a later run; their keyword score is a different scale.
+  const scored = job.fit_score != null;
+  const fit = scored ? job.fit_score : 0;
+  const sc = scoreColor(scored ? fit : null);
   const sp = sponsorshipBadge(job.sponsorship_likely);
   const salary = formatSalary(job.salary_min, job.salary_max, job.currency);
   const age = postedAge(job.posted_at);
@@ -52,7 +55,7 @@ export default function JobCard({ job, onOpen, index }) {
                 style={{ width: `${Math.max(0, Math.min(1, fit)) * 100}%` }}
               />
             </div>
-            <span className={`text-xs font-semibold ${sc.text}`}>{formatScore(fit)}</span>
+            <span className={`text-xs font-semibold ${sc.text}`}>{scored ? formatScore(fit) : "Not scored yet"}</span>
             <span
               className={`shrink-0 inline-flex items-center rounded-full border px-1.5 py-0.5 text-[10px] ${sp.cls}`}
             >

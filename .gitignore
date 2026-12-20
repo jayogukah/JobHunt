@@ -31,3 +31,8 @@ jobhunt-pwa/node_modules/
 jobhunt-pwa/dist/
 jobhunt-pwa/.vite/
 npm-debug.log*
+
+# Personal data. This repo is public: the profile comes from the PROFILE_YAML
+# secret in Actions, and tailored CVs are emailed, never committed.
+config/profile.yaml
+reports/*/tailored/

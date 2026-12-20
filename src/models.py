@@ -77,6 +77,8 @@ class SourceResult(BaseModel):
     source: str
     jobs: list[Job] = Field(default_factory=list)
     error: str | None = None
+    # Non-fatal problems, e.g. one company slug out of ten returning 404.
+    warnings: list[str] = Field(default_factory=list)
     duration_s: float = 0.0
 
     @property

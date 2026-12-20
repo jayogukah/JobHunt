@@ -11,7 +11,7 @@ from typing import Any
 from src.models import Job
 from src.normalize import clean_html, detect_remote, parse_ts, short_location
 
-from .base import http_get_json
+from .base import fetch_many, http_get_json
 
 NAME = "lever"
 BASE = "https://api.lever.co/v0/postings/{slug}"
@@ -33,10 +33,7 @@ def fetch_company(slug: str) -> list[Job]:
 
 
 def fetch(targets: list[str], search: dict[str, Any]) -> list[Job]:  # noqa: ARG001
-    out: list[Job] = []
-    for slug in targets:
-        out.extend(fetch_company(slug))
-    return out
+    return fetch_many(targets, fetch_company, NAME)
 
 
 def _to_job(company_slug: str, p: dict[str, Any]) -> Job:

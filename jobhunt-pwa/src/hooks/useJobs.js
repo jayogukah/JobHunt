@@ -42,15 +42,24 @@ export function useJobs() {
   return { jobs, meta, loading, error, reload: load };
 }
 
+// fit_score (Gemini) and heuristic_score (keyword match) are different
+// scales, so they are never compared directly: Gemini-scored jobs always
+// rank above unscored ones, and the Min fit filter only passes scored jobs.
 export function filterJobs(jobs, { minFit, sponsorship, remoteOnly }) {
   return jobs
     .filter((j) => {
-      const fit = j.fit_score ?? j.heuristic_score ?? 0;
-      if (minFit > 0 && fit < minFit) return false;
+      if (minFit > 0 && (j.fit_score == null || j.fit_score < minFit)) return false;
       if (sponsorship === "yes" && (j.sponsorship_likely || "").toLowerCase() !== "yes") return false;
       if (sponsorship === "unclear" && (j.sponsorship_likely || "").toLowerCase() === "no") return false;
       if (remoteOnly && j.remote !== true) return false;
       return true;
     })
-    .sort((a, b) => (b.fit_score ?? b.heuristic_score ?? 0) - (a.fit_score ?? a.heuristic_score ?? 0));
+    .sort((a, b) => {
+      const aScored = a.fit_score != null;
+      const bScored = b.fit_score != null;
+      if (aScored !== bScored) return aScored ? -1 : 1;
+      return aScored
+        ? b.fit_score - a.fit_score
+        : (b.heuristic_score ?? 0) - (a.heuristic_score ?? 0);
+    });
 }

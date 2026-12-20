@@ -11,7 +11,7 @@ from typing import Any
 from src.models import Job
 from src.normalize import clean_html, detect_remote, parse_ts, short_location
 
-from .base import http_get_json
+from .base import fetch_many, http_get_json
 
 NAME = "greenhouse"
 BASE = "https://boards-api.greenhouse.io/v1/boards/{token}/jobs"
@@ -33,10 +33,7 @@ def fetch_board(token: str) -> list[Job]:
 
 
 def fetch(targets: list[str], search: dict[str, Any]) -> list[Job]:  # noqa: ARG001
-    out: list[Job] = []
-    for token in targets:
-        out.extend(fetch_board(token))
-    return out
+    return fetch_many(targets, fetch_board, NAME)
 
 
 def _to_job(board_token: str, j: dict[str, Any]) -> Job:

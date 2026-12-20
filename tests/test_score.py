@@ -87,3 +87,48 @@ def test_unknown_sponsorship_neutral():
     assert s.sponsorship_signal == "unknown"
     # Still passes the default min_heuristic_score of 0.4.
     assert s.score >= 0.4
+
+
+# ---- regressions for word-boundary and sponsorship matching ----------------
+
+
+def test_intern_does_not_match_international():
+    j = _job("Senior LLM Engineer", description="Join our international team building internal tools.")
+    s = score(j, SEARCH, CTX)
+    assert s.excluded_by is None
+    assert s.score > 0.4
+
+
+def test_sponsorship_refusals_are_negative_and_dropped():
+    for desc in (
+        "Visa sponsorship is not available for this role.",
+        "We cannot sponsor visas at this time.",
+        "Unfortunately we are unable to offer visa sponsorship.",
+        "Applicants must already have the right to work in the UK.",
+    ):
+        j = _job("Senior LLM Engineer", description=desc, location="London, UK", remote=False)
+        s = score(j, SEARCH, CTX)
+        assert s.sponsorship_signal == "negative", desc
+        assert s.score == 0.0 and s.excluded_by == "explicit no sponsorship", desc
+
+
+def test_refusal_kept_when_drop_disabled():
+    j = _job("Senior LLM Engineer", description="We do not sponsor visas.", location="London, UK", remote=False)
+    s = score(j, {**SEARCH, "drop_explicit_no_sponsorship": False}, CTX)
+    assert s.sponsorship_signal == "negative" and s.excluded_by is None and s.score > 0
+
+
+def test_visa_the_company_is_not_a_sponsorship_signal():
+    j = _job("Senior RPA Engineer", description="Integrate Visa and Mastercard payment rails.")
+    assert score(j, SEARCH, CTX).sponsorship_signal == "unknown"
+
+
+def test_leader_and_staffing_are_not_seniority_terms():
+    j = _job("RPA Engineer", description="Staffing partner for a market leader.")
+    s = score(j, SEARCH, CTX)
+    assert s.seniority_match is False
+
+
+def test_keyword_matches_plural_and_ing_forms():
+    j = _job("Senior Engineer", description="We are hiring LLM engineers for our platform.")
+    assert "LLM engineer" in score(j, SEARCH, CTX).keyword_hits

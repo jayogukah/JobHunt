@@ -34,6 +34,7 @@ REPORTS_ROOT = Path(__file__).resolve().parent.parent / "reports"
 class RunStats:
     run_date: str
     total_fetched: int = 0
+    unique_count: int = 0
     fresh_count: int = 0
     dedup_skip: int = 0
     heuristic_evaluated: int = 0
@@ -45,6 +46,9 @@ class RunStats:
     source_failures: list[str] = field(default_factory=list)
     duration_s: float = 0.0
     partial_reason: str | None = None
+    # Dry runs skip Gemini, so the brief shows a heuristic preview instead of
+    # top picks. Not written to run_log.csv.
+    dry_run: bool = False
 
 
 def _posted_age(s: ScoredJob) -> str:
@@ -69,7 +73,26 @@ def _env() -> Environment:
         lstrip_blocks=False,
     )
     env.filters["posted_age"] = _posted_age
+    env.filters["cell"] = _md_cell
+    env.filters["url"] = _md_url
     return env
+
+
+def _md_cell(value: Any, limit: int = 160) -> str:
+    """Make a value safe inside a markdown table cell: one line, no pipes."""
+    text = " ".join(str(value if value is not None else "").split()).replace("|", "/")
+    return text if len(text) <= limit else text[: limit - 3] + "..."
+
+
+# Characters that end a markdown link destination or split a table row.
+_URL_ESCAPES = {" ": "%20", "(": "%28", ")": "%29", "|": "%7C", "<": "%3C", ">": "%3E", "[": "%5B", "]": "%5D"}
+
+
+def _md_url(value: Any) -> str:
+    """Percent-encode a URL so it is safe as a markdown link target and
+    inside a table cell. Already-encoded URLs are left unchanged."""
+    text = "".join(str(value or "").split())
+    return "".join(_URL_ESCAPES.get(ch, ch) for ch in text)
 
 
 def write_brief(
@@ -78,6 +101,7 @@ def write_brief(
     top_n: list[ScoredJob],
     close_misses: list[ScoredJob],
     stats: RunStats,
+    preview: list[ScoredJob] | None = None,
 ) -> Path:
     """Render brief.md.j2 to reports/{date}/brief.md and return the path."""
     day_dir = REPORTS_ROOT / run_date.isoformat()
@@ -93,6 +117,7 @@ def write_brief(
         top_n=top_n,
         close_misses=close_misses,
         total_fetched=stats.total_fetched,
+        unique_count=stats.unique_count,
         fresh_count=stats.fresh_count,
         dedup_skip=stats.dedup_skip,
         heuristic_evaluated=stats.heuristic_evaluated,
@@ -101,6 +126,8 @@ def write_brief(
         min_heuristic=stats.min_heuristic,
         min_final=stats.min_final,
         partial_reason=stats.partial_reason,
+        dry_run=stats.dry_run,
+        preview=preview or [],
         duration_s=round(stats.duration_s, 1),
     )
     out.write_text(text, encoding="utf-8")
@@ -108,11 +135,11 @@ def write_brief(
     return out
 
 
-def write_jobs_json(run_date: date, scored: list[ScoredJob]) -> Path:
+def write_jobs_json(run_date: date, scored: list[ScoredJob], publish_cvs: bool = False) -> Path:
     day_dir = REPORTS_ROOT / run_date.isoformat()
     day_dir.mkdir(parents=True, exist_ok=True)
     out = day_dir / "jobs.json"
-    payload = [_scored_to_flat(s, run_date) for s in scored]
+    payload = [_scored_to_flat(s, run_date, publish_cvs=publish_cvs) for s in scored]
     out.write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
     log.info("wrote jobs.json: %s (%d rows)", out, len(payload))
     return out
@@ -130,6 +157,7 @@ def write_meta_json(
     payload = {
         "run_date": stats.run_date,
         "total_fetched": stats.total_fetched,
+        "unique_jobs": stats.unique_count,
         "total_scored": stats.gemini_scored or stats.heuristic_passed,
         "heuristic_passed": stats.heuristic_passed,
         "gemini_scored": stats.gemini_scored,
@@ -144,6 +172,7 @@ def write_meta_json(
                 "status": "ok" if r.ok else "failed",
                 "duration_s": r.duration_s,
                 "error": r.error or None,
+                "warnings": r.warnings,
             }
             for r in results
         },
@@ -153,7 +182,7 @@ def write_meta_json(
     return out
 
 
-def mirror_to_latest(run_date: date) -> Path:
+def mirror_to_latest(run_date: date, include_tailored: bool = False) -> Path:
     """Copy jobs.json, meta.json, and tailored/ from reports/{date}/ to
     reports/latest/ so consumers (PWA) have a stable URL.
 
@@ -171,7 +200,10 @@ def mirror_to_latest(run_date: date) -> Path:
 
     tailored_src = src_dir / "tailored"
     tailored_dst = latest / "tailored"
-    if tailored_src.exists():
+    if not include_tailored:
+        if tailored_dst.exists():
+            shutil.rmtree(tailored_dst)
+    elif tailored_src.exists():
         if tailored_dst.exists():
             shutil.rmtree(tailored_dst)
         shutil.copytree(tailored_src, tailored_dst)
@@ -202,7 +234,7 @@ def append_run_log(stats: RunStats) -> Path:
     return out
 
 
-def _scored_to_flat(s: ScoredJob, run_date: date) -> dict[str, Any]:
+def _scored_to_flat(s: ScoredJob, run_date: date, publish_cvs: bool = False) -> dict[str, Any]:
     """Flat, PWA-consumable representation. Keeps only fields the UI shows.
 
     cv_path is returned as a path relative to reports/{date}/ so consumers
@@ -211,7 +243,9 @@ def _scored_to_flat(s: ScoredJob, run_date: date) -> dict[str, Any]:
     """
     g = s.gemini
     cv_rel: str | None = None
-    if s.tailored_cv_path:
+    # Tailored CVs carry contact details. Unless publishing is switched on,
+    # they are emailed instead and jobs.json (which is public) has no link.
+    if s.tailored_cv_path and publish_cvs:
         p = Path(s.tailored_cv_path)
         # Normalise to "tailored/{file}.docx" even if a full filesystem path
         # was stored.
