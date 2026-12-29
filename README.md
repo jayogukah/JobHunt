@@ -10,7 +10,9 @@ recommendation.
 - Fetches from 9 sources: Greenhouse, Lever, Ashby, Workable, Personio,
   Remotive, Arbeitnow, Adzuna, and Hacker News "Who is hiring?".
 - Normalizes every job to a single schema.
-- Deduplicates against a local sqlite of previously-seen jobs.
+- Merges duplicate postings (the same role listed per city or on several
+  boards) and skips jobs Gemini already scored in the last 14 days, using a
+  small local sqlite.
 - Runs a two-pass score: a deterministic heuristic prefilter, then Gemini
   2.5 Flash for the survivors.
 - For the top N ranked jobs, calls Gemini again to produce a tailored CV
@@ -51,7 +53,7 @@ optional; without them those sources/features are skipped.
 
 Then populate the three YAML configs in `config/`:
 
-- **`profile.yaml`** — your master CV as structured data. Identity, summary,
+- **`profile.yaml`** (copy from `profile.example.yaml`; gitignored) — your master CV as structured data. Identity, summary,
   competencies, experience (with bulletised metrics), education,
   certifications, projects, languages, and a `context` block with
   `current_country`, `seniority`, `needs_sponsorship`, `open_to_relocation`.
@@ -65,6 +67,10 @@ Then populate the three YAML configs in `config/`:
 For any company slug marked `VERIFY` in `targets.yaml`, confirm by hitting
 the ATS directly, e.g.
 `https://boards-api.greenhouse.io/v1/boards/{token}/jobs`.
+
+A wrong slug no longer takes down the rest of its source. Each failing slug
+is listed under **Source warnings** in the brief (and in `meta.json`), so you
+can see exactly which entries in `targets.yaml` to fix.
 
 ## Run locally
 
@@ -90,7 +96,8 @@ python -m src.main
 Outputs land in `reports/{YYYY-MM-DD}/`:
 - `brief.md` — the daily brief with per-job detail
 - `jobs.json` — every scored job, for later analysis
-- `tailored/{company}_{role}.docx` — one per top pick
+- `tailored/{company}_{role}.docx` — one per top pick (local only; emailed
+  from Actions, never committed)
 
 And `reports/run_log.csv` accumulates run-over-run stats.
 
@@ -102,17 +109,26 @@ Every job goes through two scorers.
    - 40% keyword overlap between your search keywords and the job
      title + first 500 chars of description.
    - 20% location match (a target country, or remote if `remote_ok: true`).
-   - 20% sponsorship signal. A positive hit on "sponsorship / visa /
-     relocation" pushes it up. A hit on "must have the right to work" or
-     "no sponsorship" pushes it down unless the job is in your country.
+   - 20% sponsorship signal. Phrases like "visa sponsorship available" or
+     "relocation support" push it up. Refusals such as "sponsorship is not
+     available", "we cannot sponsor" or "must already have the right to
+     work" push it down unless the job is in your country. With
+     `drop_explicit_no_sponsorship: true` those jobs are dropped outright so
+     they never use a Gemini call.
    - 20% seniority match. "Senior" vs your profile level.
-   Anything below `scoring.min_heuristic_score` is dropped.
+   All terms match as whole words, so `intern` does not match
+   "international" and `lead` does not match "leader". Exclusions are checked
+   against the title and the first 300 characters of the description.
+   Anything below `scoring.min_heuristic_score` is dropped, as are postings
+   older than `max_job_age_days`.
 
-2. **Gemini deep score**. The survivors get one Gemini call each. Gemini
-   returns `{fit_score, sponsorship_likely, strengths, gaps, red_flags,
-   why_apply, why_skip}` in strict JSON. We rank by `fit_score` and the
-   top `scoring.top_n_for_tailoring` with `fit_score >=
-   min_final_score_for_apply` go to tailoring.
+2. **Gemini deep score**. The top `scoring.max_gemini_scored` survivors
+   (by heuristic) get one Gemini call each. Gemini returns `{fit_score,
+   sponsorship_likely, strengths, gaps, red_flags, why_apply, why_skip}` in
+   strict JSON. Only Gemini-scored jobs can become top picks: the top
+   `scoring.top_n_for_tailoring` with `fit_score >= min_final_score_for_apply`
+   go to tailoring. Survivors that missed the cap are not marked as seen, so
+   they stay queued for the next run.
 
 3. **Tailoring** (still Gemini). The tailoring prompt is restricted: it
    may reorder, re-emphasise, and rephrase bullets from your profile, but
@@ -126,6 +142,29 @@ Writing voice rules (enforced by the prompt and scrubbed on the way out):
   passionate about, proven track record, results-driven, dynamic, synergy,
   best-in-class.
 - Natural human tone. Bullets lead with the tool or metric.
+
+## Staying on free tiers
+
+The pipeline is built to cost nothing:
+
+- **Gemini**: free tier via a Google AI Studio key. Each run makes at most
+  `max_gemini_scored + top_n_for_tailoring` calls (47 by default), spaced
+  12 seconds apart. If Google reports the daily quota is used up, the run
+  stops calling Gemini, writes the brief, and the remaining jobs wait for
+  tomorrow. Google sets the free-tier numbers per model and changes them;
+  check your current limits in AI Studio. The model is set by
+  `scoring.gemini_model` (or the `GEMINI_MODEL` env var) in case Google
+  retires `gemini-2.5-flash`.
+- **Adzuna**: the free developer tier. Calls are capped by
+  `adzuna.max_calls_per_run` (20 by default, about 620 a month) and rotate
+  through your country/keyword pairs across days. A 401, 403 or 429 stops
+  Adzuna for that run instead of retrying.
+- **GitHub Actions and Pages**: free for public repositories. If you make the
+  repo private, Actions has a monthly minute allowance (a daily 25-minute
+  run fits), but GitHub Pages for private repos needs a paid plan, and the
+  PWA reads data from `raw.githubusercontent.com`, which needs a public repo.
+- **Repository size**: `db/seen.sqlite` forgets jobs not seen for
+  `dedupe_prune_days` (60) and is compacted, so it stays small.
 
 ## Using your own CV template
 
@@ -146,15 +185,30 @@ render, the pipeline falls back to a clean programmatic template.
 ## GitHub Actions
 
 The workflow at `.github/workflows/daily.yml` runs at 06:00 UTC daily.
+`.github/workflows/tests.yml` runs the test suite on every push that touches
+code or config.
 Before enabling it, add these repo secrets (Settings > Secrets and
 variables > Actions):
 
 - `GEMINI_API_KEY` (required)
+- `PROFILE_YAML` (required): the full text of your `config/profile.yaml`.
+  The repo is public, so the profile is never committed.
 - `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` (optional)
-- `GMAIL_APP_PASSWORD`, `GMAIL_FROM_ADDRESS`, `GMAIL_TO_ADDRESS` (optional)
+- `GMAIL_APP_PASSWORD`, `GMAIL_FROM_ADDRESS`, `GMAIL_TO_ADDRESS` (optional,
+  but needed to receive tailored CVs)
 
-The workflow commits `reports/{date}/` and `db/seen.sqlite` back to the
-branch so dedupe state and run history accumulate across days.
+## Privacy
+
+Tailored CVs contain your contact details, so by default they are never
+committed or uploaded as Actions artifacts (artifacts on a public repo can be
+downloaded by any signed-in GitHub user). They are attached to the daily
+brief email instead, and `jobs.json` carries no CV link. Set
+`privacy.publish_tailored_cvs: true` in `search.yaml` only if the repo is
+private.
+
+The workflow commits `reports/{date}/` (minus tailored CVs) and
+`db/seen.sqlite` back to the branch so dedupe state and run history
+accumulate across days.
 
 You can trigger a one-off run from the Actions tab with `workflow_dispatch`;
 it accepts `dry_run` and `only` inputs.

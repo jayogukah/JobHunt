@@ -26,8 +26,30 @@ def _load(path: Path) -> dict[str, Any]:
     return data
 
 
+PROFILE_ENV = "PROFILE_YAML"
+
+
 def load_profile() -> dict[str, Any]:
-    return _load(CONFIG_DIR / "profile.yaml")
+    """Load the candidate profile.
+
+    The profile holds personal contact details, so it is not committed. In
+    GitHub Actions it comes from the PROFILE_YAML repository secret (the full
+    YAML text). Locally it is read from config/profile.yaml, which is
+    gitignored. See config/profile.example.yaml for the shape.
+    """
+    raw = os.environ.get(PROFILE_ENV, "").strip()
+    if raw:
+        data = yaml.safe_load(raw) or {}
+        if not isinstance(data, dict):
+            raise ValueError(f"{PROFILE_ENV} must contain a YAML mapping, got {type(data).__name__}")
+        return data
+    path = CONFIG_DIR / "profile.yaml"
+    if not path.exists():
+        raise FileNotFoundError(
+            f"No profile found. Set the {PROFILE_ENV} secret/env var, or copy "
+            f"config/profile.example.yaml to config/profile.yaml for local runs."
+        )
+    return _load(path)
 
 
 def load_targets() -> dict[str, list[str]]:

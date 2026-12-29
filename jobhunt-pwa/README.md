@@ -82,7 +82,7 @@ populated on the default branch:
     "red_flags": ["..."],
     "why_apply": "...",
     "why_skip": "",
-    "cv_path": "tailored/anthropic_senior-automation-engineer.docx"
+    "cv_path": null
   }
   ```
 - `reports/latest/meta.json` — run-level summary:
@@ -100,12 +100,17 @@ populated on the default branch:
 Both files are written automatically by `src/report.py`:
 `write_jobs_json`, `write_meta_json`, and `mirror_to_latest`.
 
+Tailored CVs are emailed rather than published (they hold contact
+details), so `cv_path` is `null` and the CV button is hidden unless
+`privacy.publish_tailored_cvs` is switched on in `search.yaml`.
+
 ## Filtering, sorting
 
-All client-side. Jobs are sorted by `fit_score` descending (falling back to
-`heuristic_score` when Gemini did not score a job). Filters:
+All client-side. Gemini-scored jobs come first, sorted by `fit_score`
+descending; jobs Gemini has not scored yet follow, shown as "Not scored yet"
+and sorted by `heuristic_score` (a different scale, so never mixed). Filters:
 
-- Min fit: `All`, `0.6+`, `0.7+`, `0.8+`
+- Min fit: `All`, `0.6+`, `0.7+`, `0.8+` (any non-`All` value hides unscored jobs)
 - Sponsorship: `All`, `Yes`, `Unclear` (`No` only hides when you pick one of the others)
 - Remote only: toggle
 

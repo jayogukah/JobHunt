@@ -11,7 +11,7 @@ from typing import Any
 from src.models import Job
 from src.normalize import clean_html, detect_remote, parse_ts, short_location
 
-from .base import http_get_json
+from .base import JobList, fetch_many, http_get_json
 
 NAME = "remotive"
 BASE = "https://remotive.com/api/remote-jobs"
@@ -35,14 +35,18 @@ def fetch(targets: list[str], search: dict[str, Any]) -> list[Job]:  # noqa: ARG
     """Targets are ignored here; Remotive is keyword-based. We pull for every
     keyword in search.yaml and let the dedup pass handle overlap.
     """
-    out: list[Job] = []
+    jobs = fetch_many(search.get("keywords") or [], fetch_keyword, NAME)
+    return _dedupe_by_id(jobs)
+
+
+def _dedupe_by_id(jobs: JobList) -> JobList:
+    out = JobList(warnings=jobs.warnings)
     seen_ids: set[str] = set()
-    for kw in search.get("keywords") or []:
-        for j in fetch_keyword(kw):
-            if j.source_id in seen_ids:
-                continue
-            seen_ids.add(j.source_id)
-            out.append(j)
+    for j in jobs:
+        if j.source_id in seen_ids:
+            continue
+        seen_ids.add(j.source_id)
+        out.append(j)
     return out
 
 

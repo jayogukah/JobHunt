@@ -33,8 +33,11 @@ function Section({ title, items, defaultOpen = false, itemClass = "" }) {
 }
 
 export default function JobDetail({ job, onBack }) {
-  const fit = job.fit_score ?? job.heuristic_score ?? 0;
-  const sc = scoreColor(fit);
+  // Only Gemini fit scores are shown as a percentage. Unscored jobs are
+  // queued for a later run; their keyword score is a different scale.
+  const scored = job.fit_score != null;
+  const fit = scored ? job.fit_score : 0;
+  const sc = scoreColor(scored ? fit : null);
   const sp = sponsorshipBadge(job.sponsorship_likely);
   const salary = formatSalary(job.salary_min, job.salary_max, job.currency);
   const age = postedAge(job.posted_at);
@@ -98,7 +101,7 @@ export default function JobDetail({ job, onBack }) {
         <div className="mt-4 rounded-xl border border-slate-800 bg-slate-800/50 p-4">
           <div className="flex items-baseline justify-between">
             <span className="text-xs uppercase tracking-wider text-slate-500">Fit score</span>
-            <span className={`text-3xl font-bold ${sc.text}`}>{formatScore(fit)}</span>
+            <span className={`text-3xl font-bold ${sc.text}`}>{scored ? formatScore(fit) : "Not scored yet"}</span>
           </div>
           <div className="mt-2 h-2 rounded-full bg-slate-700 overflow-hidden">
             <div className={`h-full ${sc.bg}`} style={{ width: `${Math.max(0, Math.min(1, fit)) * 100}%` }} />

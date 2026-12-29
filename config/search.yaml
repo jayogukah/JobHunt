@@ -20,24 +20,63 @@ locations:
 
 remote_ok: true
 visa_sponsorship_required: true
+# Drop jobs that explicitly refuse sponsorship (outside your own country)
+# before they use a Gemini call.
+drop_explicit_no_sponsorship: true
 
+# Matched as whole words against the title and the first 300 characters of
+# the description ("intern" no longer matches "international").
 exclude_keywords:
   - entry level
   - intern
   - internship
   - graduate program
+  - graduate programme
+  - placement programme
+  - placement program
+  - no experience
+  - apprentice
+  - apprenticeship
+  - trainee
+  - working student
+  - werkstudent
+  - praktikum
+  - praktikant
 
 # Adzuna country codes: https://developer.adzuna.com/docs/search
 adzuna_countries: [gb, de, nl, ie, ca, us]
+adzuna:
+  # Adzuna does not publish its free-tier limits. Third-party write-ups say
+  # about 1,000 calls a month, so 20 a day (~620 a month) leaves headroom.
+  # With 6 countries x 7 keywords = 42 pairs, the run rotates through them
+  # so every pair is covered roughly every two days.
+  max_calls_per_run: 20
+
+# Skip postings older than this many days (by posted/updated date) so the
+# Gemini budget goes to roles that are still likely open. 0 disables.
+max_job_age_days: 45
 
 scoring:
   min_heuristic_score: 0.4      # drop below this before Gemini
   top_n_for_tailoring: 7        # how many get a tailored CV per run
   min_final_score_for_apply: 0.7
-  max_gemini_scored: 40         # hard cap on LLM calls per run (free-tier budget)
-  time_budget_seconds: 1200     # stop Gemini loop past 20 min; leaves headroom
-                                # for the 25 min Actions job timeout
+  # Gemini free tier only. Daily calls = max_gemini_scored + top_n_for_tailoring
+  # (47 by default). The run stops calling Gemini as soon as the API reports
+  # the daily quota is used up, so it never needs a paid plan.
+  gemini_model: gemini-2.5-flash
+  max_gemini_scored: 40         # hard cap on scoring calls per run
+  gemini_min_spacing_seconds: 12  # pause between calls (stays under per-minute limits)
+  time_budget_seconds: 1200     # whole-run budget; the 25 min Actions timeout is the hard stop
+  tailor_reserve_seconds: 180   # stop scoring this early so tailoring still runs
 
-# How many days to suppress a previously-scored fingerprint. Re-score only
-# if the description has changed.
+# How many days to suppress a job Gemini already scored. Jobs that passed the
+# heuristic but missed the per-run cap are NOT suppressed; they stay queued.
 dedupe_skip_days: 14
+# Forget jobs not seen in this many days, which keeps db/seen.sqlite small.
+dedupe_prune_days: 60
+
+privacy:
+  # Tailored CVs contain your phone number and email. This repo is public,
+  # so by default they are emailed to you (GMAIL_* secrets) and never
+  # committed or uploaded. Set true only if the repo is private.
+  publish_tailored_cvs: false

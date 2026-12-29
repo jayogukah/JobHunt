@@ -12,7 +12,7 @@ from typing import Any
 from src.models import Job
 from src.normalize import clean_html, detect_remote, parse_ts, short_location
 
-from .base import http_get_text
+from .base import FetchError, fetch_many, http_get_text
 
 NAME = "personio"
 BASE = "https://{company}.jobs.personio.com/xml"
@@ -22,8 +22,10 @@ def fetch_board(company: str) -> list[Job]:
     xml = http_get_text(BASE.format(company=company))
     try:
         root = ET.fromstring(xml)
-    except ET.ParseError:
-        return []
+    except ET.ParseError as e:
+        # A wrong subdomain usually serves an HTML page, not XML. Surface it
+        # so the slug shows up as a warning instead of a silent zero.
+        raise FetchError(f"personio {company!r}: response is not XML ({e})") from e
     out: list[Job] = []
     for position in root.findall(".//position"):
         try:
@@ -36,10 +38,7 @@ def fetch_board(company: str) -> list[Job]:
 
 
 def fetch(targets: list[str], search: dict[str, Any]) -> list[Job]:  # noqa: ARG001
-    out: list[Job] = []
-    for c in targets:
-        out.extend(fetch_board(c))
-    return out
+    return fetch_many(targets, fetch_board, NAME)
 
 
 def _text(el: ET.Element | None) -> str:

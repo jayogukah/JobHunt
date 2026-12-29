@@ -161,3 +161,101 @@ def test_partial_reason_appears_in_run_log(tmp_path: Path, monkeypatch):
     assert "partial_reason" in header
     idx = header.index("partial_reason")
     assert any("oops" in row.split(",")[idx] for row in rows[1:])
+
+
+# --- selection and queueing ------------------------------------------------
+
+
+def test_heuristic_only_jobs_never_become_top_picks():
+    from src.main import select_top_n_and_close
+    from src.models import GeminiScore
+
+    unscored = _scored(0.95)
+    good = _scored(0.5)
+    good.gemini = GeminiScore(fit_score=0.8)
+    close = _scored(0.5)
+    close.gemini = GeminiScore(fit_score=0.6)
+    top, near = select_top_n_and_close([unscored, good, close], top_n=7, min_final_for_apply=0.7)
+    assert top == [good]
+    assert near == [close]
+
+
+def test_drop_stale_keeps_undated_and_recent():
+    from datetime import datetime, timedelta, timezone
+
+    from src.main import drop_stale
+
+    now = datetime.now(tz=timezone.utc)
+    recent = _job("Recent").model_copy(update={"posted_at": now - timedelta(days=3)})
+    old = _job("Old").model_copy(update={"posted_at": now - timedelta(days=90)})
+    undated = _job("Undated")
+    assert [j.title for j in drop_stale([recent, old, undated], 45)] == ["Recent", "Undated"]
+    assert len(drop_stale([recent, old, undated], 0)) == 3
+
+
+def test_full_run_marks_only_scored_jobs_and_stops_on_quota(tmp_path: Path, monkeypatch):
+    """End to end with a fake Gemini: the first job is scored, then the daily
+    quota runs out. Only the scored job is remembered; the other stays queued."""
+    from src import llm
+    from src.dedupe import SeenStore
+    from src.models import GeminiScore
+
+    _isolate_filesystem(tmp_path, monkeypatch)
+    _stub_sources(monkeypatch, [_job("Senior AI Automation Engineer A"), _job("Senior AI Automation Engineer B")])
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    monkeypatch.delenv("GMAIL_APP_PASSWORD", raising=False)
+
+    calls = {"n": 0}
+
+    def fake_score(client, job, profile):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return GeminiScore(fit_score=0.4)
+        client.quota_exhausted = True
+        raise llm.QuotaExhausted("per day")
+
+    monkeypatch.setattr("src.main.score_job_llm", fake_score)
+    monkeypatch.setattr(main_mod, "load_search", lambda: {
+        "keywords": ["AI automation engineer"], "locations": ["remote"], "remote_ok": True,
+        "scoring": {"min_heuristic_score": 0.1, "max_gemini_scored": 10, "gemini_min_spacing_seconds": 0},
+    })
+    main_mod.main(["--only", "greenhouse", "--no-email"])
+
+    assert calls["n"] == 2
+    brief = (tmp_path / "reports" / date.today().isoformat() / "brief.md").read_text(encoding="utf-8")
+    assert "quota" in brief
+    with SeenStore(tmp_path / "seen.sqlite") as store:
+        fresh, skip = store.partition([_job("Senior AI Automation Engineer A"), _job("Senior AI Automation Engineer B")])
+    assert [j.title for j in skip] == ["Senior AI Automation Engineer A"]
+    assert [j.title for j in fresh] == ["Senior AI Automation Engineer B"]
+
+
+def test_email_attaches_tailored_cvs(tmp_path: Path, monkeypatch):
+    sent = {}
+
+    class FakeSMTP:
+        def __init__(self, *a, **kw):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def login(self, *a):
+            pass
+
+        def send_message(self, msg):
+            sent["msg"] = msg
+
+    monkeypatch.setattr(main_mod.smtplib, "SMTP_SSL", FakeSMTP)
+    monkeypatch.setenv("GMAIL_TO_ADDRESS", "me@example.com")
+    monkeypatch.setenv("GMAIL_APP_PASSWORD", "pw")
+    brief = tmp_path / "brief.md"
+    brief.write_text("hello", encoding="utf-8")
+    cv = tmp_path / "acme_ai-engineer.docx"
+    cv.write_bytes(b"PK\x03\x04")
+    main_mod._maybe_email(brief, date(2026, 1, 1), attachments=[cv, tmp_path / "missing.docx"])
+    names = [p.get_filename() for p in sent["msg"].iter_attachments()]
+    assert names == ["acme_ai-engineer.docx"]
